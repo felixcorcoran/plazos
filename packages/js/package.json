@@ -1,6 +1,6 @@
 {
   "name": "plazos-es",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Legal deadlines in Spain: business days, months and years under Ley 39/2015 and the LEC, with the official calendars and an explanation of every step.",
   "license": "MIT",
   "author": "Félix Corcoran",

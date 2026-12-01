@@ -1,0 +1,109 @@
+name: Release
+
+# Publishing a GitHub release with a tag such as v0.1.0 publishes both
+# packages with that version (see docs/publicar.md). The tag must match
+# packages/js/package.json and packages/py/pyproject.toml.
+# npm: with the NPM_TOKEN secret, or with npm's trusted publishing once set
+# up. PyPI: trusted publishing (no secret), environment "pypi".
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Versions match and everything passes
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        run: |
+          tag="${{ github.event.release.tag_name }}"
+          tag="${tag#v}"
+          js=$(node -p "require('./packages/js/package.json').version")
+          py=$(grep -m1 '^version = ' packages/py/pyproject.toml | cut -d'"' -f2)
+          echo "tag=$tag npm=$js pypi=$py"
+          if [ "$tag" != "$js" ] || [ "$tag" != "$py" ]; then
+            echo "::error::The tag v$tag does not match the packages (npm $js, PyPI $py)"
+            exit 1
+          fi
+          grep -q "^## $tag$" CHANGELOG.md || { echo "::error::CHANGELOG.md has no section for $tag"; exit 1; }
+          echo "version=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test --workspace plazos-es
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - working-directory: packages/py
+        run: |
+          uv sync --locked
+          uv run pytest -q
+          uv run pytest -q ../../tools/boe
+
+  npm:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # provenance, and trusted publishing when configured
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@11
+      - run: npm ci
+      - run: npm run build --workspace plazos-es
+      - name: Publish, unless this version is already on npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          if npm view "plazos-es@$VERSION" version > /dev/null 2>&1; then
+            echo "plazos-es $VERSION is already on npm"
+          else
+            npm publish --workspace plazos-es --access public --provenance
+          fi
+
+  pypi:
+    needs: check
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write # trusted publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - working-directory: packages/py
+        run: uv build
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: packages/py/dist
+          skip-existing: true
+
+  github:
+    needs: [check, npm, pypi]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release notes from CHANGELOG.md, once both are published
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          awk -v v="## $VERSION" '$0==v{on=1;next} /^## /{on=0} on' CHANGELOG.md > notes.md
+          gh release edit "${{ github.event.release.tag_name }}" --title "plazos-es $VERSION" --notes-file notes.md

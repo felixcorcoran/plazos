@@ -79,7 +79,7 @@ plazos/
     js/                 plazos-es para TypeScript (npm), sin dependencias
     py/                 plazos-es para Python (PyPI), sin dependencias
   tools/boe/            lee la resolución anual del BOE y propone el JSON del año
-  web/                  calculadora (página estática que usa el paquete de TypeScript)
+  web/                  calculadora (página estática en GitHub Pages que usa el paquete de TypeScript)
   docs/                 este diseño y las decisiones
 ```
 
@@ -158,7 +158,7 @@ Cada noviembre el BOE publica la resolución con los días inhábiles del año s
 
 ## 7. Coste
 
-Cero: npm, PyPI y GitHub Actions (en un repositorio público) son gratuitos, y la web es una página estática en Vercel Hobby.
+Cero: npm, PyPI y GitHub Actions (en un repositorio público) son gratuitos, y la web es una página estática en GitHub Pages, que se publica desde el mismo repositorio sin otra cuenta.
 
 ## 8. Hitos
 
@@ -169,5 +169,5 @@ Cero: npm, PyPI y GitHub Actions (en un repositorio público) son gratuitos, y l
 | M2 ✅   | Meses y años, varios territorios (30.6), municipios por su código del INE, registro electrónico (31), extraNonWorkingDays y la explicación de cada cálculo, igual palabra por palabra en los dos lenguajes |
 | M3 ✅   | Régimen procesal civil, con las actuaciones urgentes (agosto cuenta) y el plazo de gracia hasta las 15:00 del día hábil siguiente (LEC, art. 135.5)                                                        |
 | M4 ✅   | Lector del BOE y la Action anual que busca la resolución en el sumario diario del BOE y propone los datos en un pull request                                                                               |
-| M5      | Publicación en npm y PyPI, web de la calculadora y README con ejemplos                                                                                                                                     |
+| M5      | Paquetes 0.1.0 listos, workflow de publicación, calculadora web y README con ejemplos (✅). Falta lo que necesita las cuentas: [docs/publicar.md](publicar.md)                                             |
 | Después | Festivos locales (Andalucía primero), plazos por horas, otros órdenes jurisdiccionales                                                                                                                     |
