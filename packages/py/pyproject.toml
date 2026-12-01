@@ -43,3 +43,8 @@ files = ["src", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+# User-facing texts stay on one line, as in the TypeScript package, so the two
+# can be compared and searched.
+"src/plazos_es/messages.py" = ["E501"]

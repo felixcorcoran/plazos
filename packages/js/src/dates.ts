@@ -6,6 +6,8 @@
  * depends on the clock, the time zone or summer time.
  */
 
+import { PlazosError } from "./errors.js";
+
 /** A calendar date as ISO text: "YYYY-MM-DD". */
 export type IsoDate = string;
 
@@ -15,10 +17,13 @@ export type DayNumber = number;
 /** ISO weekday: 1 is Monday, 7 is Sunday. */
 export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
-export class InvalidDateError extends Error {
+export class InvalidDateError extends PlazosError {
   override readonly name = "InvalidDateError";
   constructor(readonly value: unknown) {
-    super(`Not a valid date, expected "YYYY-MM-DD": ${JSON.stringify(value)}`);
+    super(
+      "invalid-date",
+      `Not a valid date, expected "YYYY-MM-DD": ${JSON.stringify(value)}`,
+    );
   }
 }
 

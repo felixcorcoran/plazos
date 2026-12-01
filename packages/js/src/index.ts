@@ -1,8 +1,30 @@
 export {
+  deadline,
+  dayInfo,
+  electronicRegistryEffectiveDate,
+  isBusinessDay,
+  nonWorkingDays,
+} from "./deadline.js";
+export { availableYears } from "./calendar.js";
+export {
   InvalidDateError,
   daysInMonth,
   isLeapYear,
-  type DayNumber,
   type IsoDate,
-  type Weekday,
 } from "./dates.js";
+export { NoDataForYearError, PlazosError } from "./errors.js";
+export type {
+  CommonOptions,
+  DayInfo,
+  DeadlineOptions,
+  DeadlineResult,
+  Language,
+  Reason,
+  ReasonKind,
+  Regime,
+  Source,
+  Step,
+  StepKind,
+  Unit,
+  Warning,
+} from "./types.js";

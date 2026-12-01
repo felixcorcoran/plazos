@@ -1,0 +1,916 @@
+{
+  "description": "Deadlines worked out by hand, day by day, from the BOE calendars in data/ (decisión 0002). Each 'why' shows the count. Both implementations must give exactly these results.",
+  "deadlines": [
+    {
+      "name": "design-example",
+      "why": "Notified Tue 10 Mar 2026. Counting from Wed 11: 11, 12, 13, 16, 17, 18, 19, 20, 23, 24. 19 March is not a holiday in Andalucía.",
+      "input": {
+        "from": "2026-03-10",
+        "amount": 10,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-AN"]
+      },
+      "expected": {
+        "lastDay": "2026-03-24"
+      }
+    },
+    {
+      "name": "regional-holiday-skipped",
+      "why": "As above, but in Galicia Thu 19 March is non-working: one more day, Wed 25.",
+      "input": {
+        "from": "2026-03-10",
+        "amount": 10,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-GA"]
+      },
+      "expected": {
+        "lastDay": "2026-03-25"
+      }
+    },
+    {
+      "name": "two-territories-art-30-6",
+      "why": "Interested party in Andalucía, authority in Galicia: a day non-working in either does not count (art. 30.6), so 19 March is skipped.",
+      "input": {
+        "from": "2026-03-10",
+        "amount": 10,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-AN", "ES-GA"]
+      },
+      "expected": {
+        "lastDay": "2026-03-25"
+      }
+    },
+    {
+      "name": "holy-week-in-the-basque-country",
+      "why": "Notified Mon 30 Mar 2026. Tue 31 (1), Wed 1 Apr (2); Thu 2 Apr (País Vasco), Fri 3 Apr (national) and Easter Monday 6 Apr (País Vasco) skipped; Tue 7 (3), Wed 8 (4), Thu 9 (5).",
+      "input": {
+        "from": "2026-03-30",
+        "amount": 5,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-PV"]
+      },
+      "expected": {
+        "lastDay": "2026-04-09"
+      }
+    },
+    {
+      "name": "holy-week-in-madrid",
+      "why": "Same dates in Madrid: 2 and 3 April are non-working, 6 April is not. 31 Mar (1), 1 Apr (2), 6 (3), 7 (4), 8 (5).",
+      "input": {
+        "from": "2026-03-30",
+        "amount": 5,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-MD"]
+      },
+      "expected": {
+        "lastDay": "2026-04-08"
+      }
+    },
+    {
+      "name": "calendar-days-plain",
+      "why": "10 calendar days from Tue 10 Mar 2026 is Fri 20 Mar, a working day in Andalucía.",
+      "input": {
+        "from": "2026-03-10",
+        "amount": 10,
+        "unit": "calendar-days",
+        "regime": "administrative",
+        "territories": ["ES-AN"]
+      },
+      "expected": {
+        "lastDay": "2026-03-20"
+      }
+    },
+    {
+      "name": "calendar-days-end-on-a-holiday",
+      "why": "Fri 20 Mar 2026 is non-working in Melilla; the deadline moves past the weekend to Mon 23 (art. 30.5).",
+      "input": {
+        "from": "2026-03-10",
+        "amount": 10,
+        "unit": "calendar-days",
+        "regime": "administrative",
+        "territories": ["ES-ML"]
+      },
+      "expected": {
+        "lastDay": "2026-03-23"
+      }
+    },
+    {
+      "name": "calendar-days-end-on-saturday",
+      "why": "3 calendar days from Wed 11 Mar 2026 is Sat 14; Sat and Sun are skipped: Mon 16.",
+      "input": {
+        "from": "2026-03-11",
+        "amount": 3,
+        "unit": "calendar-days",
+        "regime": "administrative",
+        "territories": ["ES-MD"]
+      },
+      "expected": {
+        "lastDay": "2026-03-16"
+      }
+    },
+    {
+      "name": "month-from-the-31st",
+      "why": "Notified 31 Jan 2026; February has no 31st, so the month ends on Sat 28 Feb (art. 30.4), which is non-working: Sun 1 Mar too, so Mon 2 Mar.",
+      "input": {
+        "from": "2026-01-31",
+        "amount": 1,
+        "unit": "months",
+        "regime": "administrative",
+        "territories": ["ES-MD"]
+      },
+      "expected": {
+        "lastDay": "2026-03-02"
+      }
+    },
+    {
+      "name": "month-from-the-31st-balearics",
+      "why": "As above, but Mon 2 Mar 2026 is non-working in the Illes Balears: Tue 3.",
+      "input": {
+        "from": "2026-01-31",
+        "amount": 1,
+        "unit": "months",
+        "regime": "administrative",
+        "territories": ["ES-IB"]
+      },
+      "expected": {
+        "lastDay": "2026-03-03"
+      }
+    },
+    {
+      "name": "month-date-to-date",
+      "why": "Notified Sun 15 Mar 2026; one month ends on the same day, Wed 15 Apr.",
+      "input": {
+        "from": "2026-03-15",
+        "amount": 1,
+        "unit": "months",
+        "regime": "administrative",
+        "territories": ["ES-AN"]
+      },
+      "expected": {
+        "lastDay": "2026-04-15"
+      }
+    },
+    {
+      "name": "year-from-a-leap-day",
+      "why": "Notified 29 Feb 2024; 2025 has no 29 February, so the year ends on Fri 28 Feb 2025, which is Día de Andalucía: Sat 1 and Sun 2 March skipped, Mon 3 Mar.",
+      "input": {
+        "from": "2024-02-29",
+        "amount": 1,
+        "unit": "years",
+        "regime": "administrative",
+        "territories": ["ES-AN"]
+      },
+      "expected": {
+        "lastDay": "2025-03-03"
+      }
+    },
+    {
+      "name": "year-from-a-leap-day-madrid",
+      "why": "As above in Madrid, where 28 Feb 2025 is a working day.",
+      "input": {
+        "from": "2024-02-29",
+        "amount": 1,
+        "unit": "years",
+        "regime": "administrative",
+        "territories": ["ES-MD"]
+      },
+      "expected": {
+        "lastDay": "2025-02-28"
+      }
+    },
+    {
+      "name": "august-counts-in-administrative",
+      "why": "Notified Mon 27 Jul 2026: 28, 29, 30, 31 Jul and Mon 3 Aug. August is a working month under Ley 39/2015.",
+      "input": {
+        "from": "2026-07-27",
+        "amount": 5,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-MD"]
+      },
+      "expected": {
+        "lastDay": "2026-08-03"
+      }
+    },
+    {
+      "name": "august-does-not-count-in-civil-procedure",
+      "why": "Same dates under the LEC: 28, 29, 30, 31 Jul, then all of August is non-working (art. 130.2), so Tue 1 Sep. A filing can still be made until 15:00 on Wed 2 Sep (art. 135.5).",
+      "input": {
+        "from": "2026-07-27",
+        "amount": 5,
+        "unit": "business-days",
+        "regime": "civil-procedure",
+        "territories": ["ES-MD"]
+      },
+      "expected": {
+        "lastDay": "2026-09-01",
+        "filingGrace": "2026-09-02",
+        "warnings": ["civil-procedure-grace-period"]
+      }
+    },
+    {
+      "name": "urgent-civil-procedure-counts-august",
+      "why": "In urgent proceedings August counts (LEC art. 133.2): Mon 3 Aug 2026.",
+      "input": {
+        "from": "2026-07-27",
+        "amount": 5,
+        "unit": "business-days",
+        "regime": "civil-procedure",
+        "territories": ["ES-MD"],
+        "urgent": true
+      },
+      "expected": {
+        "lastDay": "2026-08-03",
+        "filingGrace": "2026-08-04",
+        "warnings": ["civil-procedure-grace-period"]
+      }
+    },
+    {
+      "name": "civil-procedure-christmas",
+      "why": "Notified Mon 21 Dec 2026: 22 (1), 23 (2); from 24 Dec to 6 Jan is non-working in civil procedure (art. 130.2); Thu 7 Jan 2027 (3). Grace until Fri 8 Jan.",
+      "input": {
+        "from": "2026-12-21",
+        "amount": 3,
+        "unit": "business-days",
+        "regime": "civil-procedure",
+        "territories": ["ES-MD"]
+      },
+      "expected": {
+        "lastDay": "2027-01-07",
+        "filingGrace": "2027-01-08",
+        "warnings": ["civil-procedure-grace-period"]
+      }
+    },
+    {
+      "name": "aran-swaps-26-december",
+      "why": "Notified Mon 23 Dec 2024 in Cataluña: 24 (1), 25 and 26 skipped, 27 (2), Mon 30 (3).",
+      "input": {
+        "from": "2024-12-23",
+        "amount": 3,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-CT"]
+      },
+      "expected": {
+        "lastDay": "2024-12-30"
+      }
+    },
+    {
+      "name": "aran-works-on-26-december",
+      "why": "In Arán 26 Dec 2024 is replaced by 17 June (Fiesta de Arán), so it counts: 24 (1), 26 (2), 27 (3).",
+      "input": {
+        "from": "2024-12-23",
+        "amount": 3,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-CT-ARAN"]
+      },
+      "expected": {
+        "lastDay": "2024-12-27"
+      }
+    },
+    {
+      "name": "tenerife-island-holiday",
+      "why": "Mon 2 Feb 2026 is the Virgen de la Candelaria, non-working in Tenerife only: notified Fri 30 Jan, one business day is Tue 3 Feb.",
+      "input": {
+        "from": "2026-01-30",
+        "amount": 1,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-CN-TF"]
+      },
+      "expected": {
+        "lastDay": "2026-02-03"
+      }
+    },
+    {
+      "name": "gran-canaria-works-that-day",
+      "why": "The same day is a working day in Gran Canaria: Mon 2 Feb.",
+      "input": {
+        "from": "2026-01-30",
+        "amount": 1,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-CN-GC"]
+      },
+      "expected": {
+        "lastDay": "2026-02-02"
+      }
+    },
+    {
+      "name": "municipality-by-ine-code",
+      "why": "Málaga (INE 29067) is in Andalucía: same result as ES-AN, with a warning that its local holidays are not in the data.",
+      "input": {
+        "from": "2026-03-10",
+        "amount": 10,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["INE-29067"]
+      },
+      "expected": {
+        "lastDay": "2026-03-24",
+        "warnings": ["no-local-holidays"]
+      }
+    },
+    {
+      "name": "extra-non-working-day",
+      "why": "As the design example, with Thu 12 Mar added as non-working (a local holiday): one more day, Wed 25.",
+      "input": {
+        "from": "2026-03-10",
+        "amount": 10,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-AN"],
+        "extraNonWorkingDays": ["2026-03-12"]
+      },
+      "expected": {
+        "lastDay": "2026-03-25"
+      }
+    },
+    {
+      "name": "canary-islands-without-island",
+      "why": "Canarias as a whole: same days as any island except the island holidays, with a warning to give the island.",
+      "input": {
+        "from": "2026-01-30",
+        "amount": 1,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-CN"]
+      },
+      "expected": {
+        "lastDay": "2026-02-02",
+        "warnings": ["island-not-given"]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "name": "into-a-year-without-data",
+      "why": "From Mon 20 Dec 2027, ten business days reach 2028, which has no calendar yet: an error, never a guess (decisión 0005).",
+      "input": {
+        "from": "2027-12-20",
+        "amount": 10,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-MD"]
+      },
+      "code": "no-data-for-year"
+    },
+    {
+      "name": "zero-amount",
+      "why": "A deadline of zero days is not a deadline.",
+      "input": {
+        "from": "2026-03-10",
+        "amount": 0,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-MD"]
+      },
+      "code": "invalid-amount"
+    },
+    {
+      "name": "fractional-amount",
+      "why": "Amounts are whole numbers.",
+      "input": {
+        "from": "2026-03-10",
+        "amount": 1.5,
+        "unit": "months",
+        "regime": "administrative",
+        "territories": ["ES-MD"]
+      },
+      "code": "invalid-amount"
+    },
+    {
+      "name": "no-regime",
+      "why": "There is no default regime (decisión 0004).",
+      "input": {
+        "from": "2026-03-10",
+        "amount": 10,
+        "unit": "business-days",
+        "territories": ["ES-MD"]
+      },
+      "code": "invalid-regime"
+    },
+    {
+      "name": "unknown-territory",
+      "why": "ES-XX is not a territory.",
+      "input": {
+        "from": "2026-03-10",
+        "amount": 10,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-XX"]
+      },
+      "code": "unknown-territory"
+    },
+    {
+      "name": "no-territory",
+      "why": "A deadline needs at least one territory.",
+      "input": {
+        "from": "2026-03-10",
+        "amount": 10,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": []
+      },
+      "code": "no-territory"
+    },
+    {
+      "name": "invalid-date",
+      "why": "30 February does not exist.",
+      "input": {
+        "from": "2026-02-30",
+        "amount": 10,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-MD"]
+      },
+      "code": "invalid-date"
+    },
+    {
+      "name": "unknown-unit",
+      "why": "Hours are not supported yet.",
+      "input": {
+        "from": "2026-03-10",
+        "amount": 10,
+        "unit": "hours",
+        "regime": "administrative",
+        "territories": ["ES-MD"]
+      },
+      "code": "invalid-unit"
+    }
+  ],
+  "days": [
+    {
+      "why": "A Monday in August is a working day under Ley 39/2015.",
+      "input": {
+        "date": "2026-08-17",
+        "regime": "administrative",
+        "territories": ["ES-MD"]
+      },
+      "expected": {
+        "working": true
+      }
+    },
+    {
+      "why": "The same day is non-working in civil procedure (LEC art. 130.2).",
+      "input": {
+        "date": "2026-08-17",
+        "regime": "civil-procedure",
+        "territories": ["ES-MD"]
+      },
+      "expected": {
+        "working": false,
+        "reason": "august"
+      }
+    },
+    {
+      "why": "In urgent civil proceedings it counts (LEC art. 133.2).",
+      "input": {
+        "date": "2026-08-17",
+        "regime": "civil-procedure",
+        "territories": ["ES-MD"],
+        "urgent": true
+      },
+      "expected": {
+        "working": true
+      }
+    },
+    {
+      "why": "Good Friday 2026 is a national non-working day.",
+      "input": {
+        "date": "2026-04-03",
+        "regime": "administrative",
+        "territories": ["ES-CT"]
+      },
+      "expected": {
+        "working": false,
+        "reason": "holiday"
+      }
+    },
+    {
+      "why": "A Saturday.",
+      "input": {
+        "date": "2026-03-14",
+        "regime": "administrative",
+        "territories": ["ES-MD"]
+      },
+      "expected": {
+        "working": false,
+        "reason": "saturday"
+      }
+    }
+  ],
+  "registry": [
+    {
+      "why": "Filed on Good Friday 2026 in Madrid: counts as filed on Mon 6 Apr, the first working day after (art. 31.2.b).",
+      "input": {
+        "date": "2026-04-03",
+        "territory": "ES-MD"
+      },
+      "expected": {
+        "effectiveDate": "2026-04-06"
+      }
+    },
+    {
+      "why": "In the País Vasco Easter Monday is non-working too: Tue 7 Apr.",
+      "input": {
+        "date": "2026-04-03",
+        "territory": "ES-PV"
+      },
+      "expected": {
+        "effectiveDate": "2026-04-07"
+      }
+    },
+    {
+      "why": "Filed on a working day: that day.",
+      "input": {
+        "date": "2026-04-07",
+        "territory": "ES-PV"
+      },
+      "expected": {
+        "effectiveDate": "2026-04-07"
+      }
+    }
+  ],
+  "explained": [
+    {
+      "name": "explained-business-days-es",
+      "input": {
+        "from": "2026-03-17",
+        "amount": 3,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["ES-GA"]
+      },
+      "expected": {
+        "lastDay": "2026-03-23",
+        "steps": [
+          {
+            "kind": "start",
+            "date": "2026-03-17",
+            "text": "Notificación o publicación el 17 de marzo de 2026. Plazo de 3 días hábiles; se cuenta desde el día siguiente (art. 30.3)."
+          },
+          {
+            "kind": "counted",
+            "date": "2026-03-18",
+            "text": "Día hábil 1 de 3"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-03-19",
+            "text": "Inhábil en Galicia",
+            "reason": "holiday",
+            "source": "BOE-A-2025-23702"
+          },
+          {
+            "kind": "counted",
+            "date": "2026-03-20",
+            "text": "Día hábil 2 de 3"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-03-21",
+            "text": "Sábado",
+            "reason": "saturday",
+            "source": "Ley 39/2015, art. 30.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-03-22",
+            "text": "Domingo",
+            "reason": "sunday",
+            "source": "Ley 39/2015, art. 30.2"
+          },
+          {
+            "kind": "counted",
+            "date": "2026-03-23",
+            "text": "Día hábil 3 de 3"
+          },
+          {
+            "kind": "end",
+            "date": "2026-03-23",
+            "text": "Último día del plazo: 23 de marzo de 2026"
+          }
+        ],
+        "warnings": []
+      },
+      "why": "Every step and text, word for word: both implementations must explain the same way (decisión 0007). Read and checked by hand."
+    },
+    {
+      "name": "explained-month-en",
+      "input": {
+        "from": "2026-01-31",
+        "amount": 1,
+        "unit": "months",
+        "regime": "administrative",
+        "territories": ["ES-IB"],
+        "language": "en"
+      },
+      "expected": {
+        "lastDay": "2026-03-03",
+        "steps": [
+          {
+            "kind": "start",
+            "date": "2026-01-31",
+            "text": "Notified or published on 31 January 2026. Deadline of 1 month, counted from the next day (art. 30.4)."
+          },
+          {
+            "kind": "target",
+            "date": "2026-02-28",
+            "text": "The final month has no such day: the deadline ends on its last day"
+          },
+          {
+            "kind": "extended",
+            "date": "2026-02-28",
+            "text": "Saturday. The last day is non-working: the deadline moves to the next working day (art. 30.5)",
+            "reason": "saturday",
+            "source": "Ley 39/2015, art. 30.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-03-01",
+            "text": "Sunday",
+            "reason": "sunday",
+            "source": "Ley 39/2015, art. 30.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-03-02",
+            "text": "Non-working day in Illes Balears",
+            "reason": "holiday",
+            "source": "BOE-A-2025-23702"
+          },
+          {
+            "kind": "end",
+            "date": "2026-03-03",
+            "text": "Last day of the deadline: 3 March 2026"
+          }
+        ],
+        "warnings": []
+      },
+      "why": "Every step and text, word for word: both implementations must explain the same way (decisión 0007). Read and checked by hand."
+    },
+    {
+      "name": "explained-civil-es",
+      "input": {
+        "from": "2026-07-30",
+        "amount": 2,
+        "unit": "business-days",
+        "regime": "civil-procedure",
+        "territories": ["ES-CN-LP"]
+      },
+      "expected": {
+        "lastDay": "2026-09-01",
+        "steps": [
+          {
+            "kind": "start",
+            "date": "2026-07-30",
+            "text": "Notificación o publicación el 30 de julio de 2026. Plazo de 2 días hábiles; se cuenta desde el día siguiente (art. 133.1)."
+          },
+          {
+            "kind": "counted",
+            "date": "2026-07-31",
+            "text": "Día hábil 1 de 2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-01",
+            "text": "Sábado",
+            "reason": "saturday",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-02",
+            "text": "Domingo",
+            "reason": "sunday",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-03",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-04",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-05",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-06",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-07",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-08",
+            "text": "Sábado",
+            "reason": "saturday",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-09",
+            "text": "Domingo",
+            "reason": "sunday",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-10",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-11",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-12",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-13",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-14",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-15",
+            "text": "Sábado",
+            "reason": "saturday",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-16",
+            "text": "Domingo",
+            "reason": "sunday",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-17",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-18",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-19",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-20",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-21",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-22",
+            "text": "Sábado",
+            "reason": "saturday",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-23",
+            "text": "Domingo",
+            "reason": "sunday",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-24",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-25",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-26",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-27",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-28",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-29",
+            "text": "Sábado",
+            "reason": "saturday",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-30",
+            "text": "Domingo",
+            "reason": "sunday",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-31",
+            "text": "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
+            "reason": "august",
+            "source": "Ley de Enjuiciamiento Civil, art. 130.2"
+          },
+          {
+            "kind": "counted",
+            "date": "2026-09-01",
+            "text": "Día hábil 2 de 2"
+          },
+          {
+            "kind": "end",
+            "date": "2026-09-01",
+            "text": "Último día del plazo: 1 de septiembre de 2026"
+          }
+        ],
+        "warnings": [
+          "En procesal civil, un escrito sujeto a este plazo puede presentarse hasta las 15:00 del 2 de septiembre de 2026 (LEC, art. 135.5)."
+        ]
+      },
+      "why": "Every step and text, word for word: both implementations must explain the same way (decisión 0007). Read and checked by hand."
+    }
+  ]
+}

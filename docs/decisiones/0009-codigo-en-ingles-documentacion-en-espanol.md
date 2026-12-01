@@ -15,7 +15,8 @@ La librería trata de leyes españolas y la usarán sobre todo personas en Espa�
 ## Consecuencias
 
 - Quien busca «días hábiles» o «Ley 39/2015» encuentra la documentación; quien integra la librería lee una API en inglés como el resto de su código.
-- Los mensajes de error y de los pasos se dan en los dos idiomas, a elegir, porque acaban delante de usuarios finales.
+- La explicación de cada cálculo (los pasos y los avisos) está en español por defecto y en inglés con `language: "en"`, porque acaba delante de usuarios finales.
+- Los errores llevan un código estable (`no-data-for-year`, `unknown-territory`…) para tratarlos en el programa, y un mensaje en inglés para quien desarrolla.
 
 ## Alternativas descartadas
 

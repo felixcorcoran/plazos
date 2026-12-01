@@ -11,15 +11,17 @@ from __future__ import annotations
 import re
 from datetime import date
 
+from plazos_es.errors import PlazosError
+
 ISO = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
 _EPOCH = date(1970, 1, 1).toordinal()
 
 
-class InvalidDateError(ValueError):
+class InvalidDateError(PlazosError):
     """A value that is not a calendar date in "YYYY-MM-DD" form."""
 
     def __init__(self, value: object) -> None:
-        super().__init__(f'Not a valid date, expected "YYYY-MM-DD": {value!r}')
+        super().__init__("invalid-date", f'Not a valid date, expected "YYYY-MM-DD": {value!r}')
         self.value = value
 
 

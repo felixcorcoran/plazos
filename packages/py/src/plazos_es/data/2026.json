@@ -1,0 +1,307 @@
+{
+  "year": 2026,
+  "sources": {
+    "BOE-A-2025-23702": {
+      "title": "Resolución de 18 de noviembre de 2025, de la Secretaría de Estado de Función Pública, por la que se establece a efectos de cómputo de plazos, el calendario de días inhábiles en el ámbito de la Administración General del Estado para el año 2026.",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-23702"
+    }
+  },
+  "days": [
+    {
+      "date": "2026-01-01",
+      "in": [
+        "ES"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-01-06",
+      "in": [
+        "ES"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-02-02",
+      "in": [
+        "ES-CN-TF"
+      ],
+      "note": "Fiesta insular de Tenerife",
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-03-02",
+      "in": [
+        "ES-IB"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-03-19",
+      "in": [
+        "ES-GA",
+        "ES-MC",
+        "ES-NC",
+        "ES-PV",
+        "ES-VC"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-03-20",
+      "in": [
+        "ES-ML"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-04-02",
+      "in": [
+        "ES-AN",
+        "ES-AR",
+        "ES-AS",
+        "ES-CB",
+        "ES-CE",
+        "ES-CL",
+        "ES-CM",
+        "ES-CN",
+        "ES-EX",
+        "ES-GA",
+        "ES-IB",
+        "ES-MC",
+        "ES-MD",
+        "ES-ML",
+        "ES-NC",
+        "ES-PV",
+        "ES-RI"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-04-03",
+      "in": [
+        "ES"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-04-06",
+      "in": [
+        "ES-CM",
+        "ES-CT",
+        "ES-IB",
+        "ES-NC",
+        "ES-PV",
+        "ES-RI",
+        "ES-VC"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-04-23",
+      "in": [
+        "ES-AR",
+        "ES-CL"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-05-01",
+      "in": [
+        "ES"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-05-27",
+      "in": [
+        "ES-CE",
+        "ES-ML"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-06-04",
+      "in": [
+        "ES-CM"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-06-09",
+      "in": [
+        "ES-MC",
+        "ES-RI"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-06-17",
+      "in": [
+        "ES-CT-ARAN"
+      ],
+      "note": "Fiesta de Arán",
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-06-24",
+      "in": [
+        "ES-CT",
+        "ES-GA",
+        "ES-VC"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-07-28",
+      "in": [
+        "ES-CB"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-08-05",
+      "in": [
+        "ES-CE"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-08-05",
+      "in": [
+        "ES-CN-LP"
+      ],
+      "note": "Fiesta insular de La Palma",
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-09-02",
+      "in": [
+        "ES-CE"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-09-08",
+      "in": [
+        "ES-AS",
+        "ES-EX"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-09-08",
+      "in": [
+        "ES-CN-GC"
+      ],
+      "note": "Fiesta insular de Gran Canaria",
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-09-11",
+      "in": [
+        "ES-CT"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-09-15",
+      "in": [
+        "ES-CB"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-09-15",
+      "in": [
+        "ES-CN-LZ",
+        "ES-CN-GR"
+      ],
+      "note": "Fiesta insular de Lanzarote y La Graciosa",
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-09-18",
+      "in": [
+        "ES-CN-FV"
+      ],
+      "note": "Fiesta insular de Fuerteventura",
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-09-24",
+      "in": [
+        "ES-CN-HI"
+      ],
+      "note": "Fiesta insular de El Hierro",
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-10-05",
+      "in": [
+        "ES-CN-GO"
+      ],
+      "note": "Fiesta insular de La Gomera",
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-10-09",
+      "in": [
+        "ES-VC"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-10-12",
+      "in": [
+        "ES"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-11-02",
+      "in": [
+        "ES-AN",
+        "ES-AR",
+        "ES-AS",
+        "ES-CL",
+        "ES-CM",
+        "ES-CN",
+        "ES-EX",
+        "ES-MD",
+        "ES-NC"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-12-07",
+      "in": [
+        "ES-AN",
+        "ES-AR",
+        "ES-AS",
+        "ES-CB",
+        "ES-CL",
+        "ES-EX",
+        "ES-MC",
+        "ES-MD",
+        "ES-ML",
+        "ES-RI"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-12-08",
+      "in": [
+        "ES"
+      ],
+      "source": "BOE-A-2025-23702"
+    },
+    {
+      "date": "2026-12-25",
+      "in": [
+        "ES"
+      ],
+      "source": "BOE-A-2025-23702"
+    }
+  ]
+}

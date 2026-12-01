@@ -2,6 +2,8 @@
 
 Estado: Aceptada. Fecha: 01/12/2026.
 
+> Nota (01/12/2026), al implementarla: los códigos de islas son `ES-CN-HI` (El Hierro), `ES-CN-FV`, `ES-CN-GC`, `ES-CN-GO` (La Gomera), `ES-CN-LP`, `ES-CN-LZ`, `ES-CN-GR` (La Graciosa) y `ES-CN-TF`, y Arán es `ES-CT-ARAN`; están en `data/territories.json`. Un municipio `INE-` sabe su comunidad por las dos primeras cifras, que son la provincia: no hace falta una tabla de 8.000 municipios para aplicar los festivos nacionales y autonómicos. No sabe su isla ni si está en Arán: el resultado avisa de que faltan los festivos locales y, en Canarias, de que conviene indicar la isla.
+
 ## Contexto
 
 Un día puede ser inhábil en todo el país, en una comunidad autónoma, en una isla (Canarias) o en un municipio. Y el artículo 30.6 de la Ley 39/2015 dice que si un día es hábil donde vive el interesado e inhábil en la sede del órgano, o al revés, es inhábil en todo caso. En cambio, para el registro electrónico solo cuenta el calendario de su sede (artículo 31.3).

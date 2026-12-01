@@ -67,6 +67,7 @@ Texto literal en el BOE: Ley 39/2015, [artículo 30](https://www.boe.es/buscar/a
 | En los plazos por días se excluyen los inhábiles; en actuaciones urgentes, agosto sí cuenta                                   | 133.2    |
 | Meses y años, de fecha a fecha; si no hay día equivalente, el último del mes                                                  | 133.3    |
 | Si acaba en inhábil, se prorroga al siguiente hábil                                                                           | 133.4    |
+| Un escrito sujeto a plazo puede presentarse hasta las 15:00 del día hábil siguiente al vencimiento                            | 135.5    |
 
 ## 5. Arquitectura
 
@@ -104,9 +105,14 @@ result.lastDay; // "2026-03-24"
 result.steps; // cada día contado o saltado, con el motivo y la fuente
 ```
 
+En procesal civil, el resultado trae además `filingGrace`: el día hábil siguiente, hasta las 15:00, en que aún se puede presentar un escrito (LEC, art. 135.5). No cambia `lastDay`, que es el vencimiento del plazo.
+
+En Python la función es la misma con nombres en snake_case, salvo `from`, que es palabra reservada: `deadline(from_="2026-03-10", amount=10, unit="business-days", regime="administrative", territories=["ES-AN"])`.
+
 También:
 
-- `isBusinessDay(date, options)` y `nonWorkingDays(year, options)`.
+- `isBusinessDay(date, options)` y `dayInfo(date, options)`, que dice además por qué un día no cuenta.
+- `nonWorkingDays(year, options)`: los días inhábiles del año que no son sábado ni domingo, con su motivo.
 - `electronicRegistryEffectiveDate(date, options)`: el día en que cuenta una presentación hecha en día inhábil (artículo 31.2.b).
 
 Los territorios usan códigos ISO 3166-2 (`ES-AN` Andalucía, `ES-CN` Canarias) y, para islas y municipios, códigos propios documentados ([decisión 0006](decisiones/0006-territorios-y-varios-a-la-vez.md)).
@@ -156,12 +162,12 @@ Cero: npm, PyPI y GitHub Actions (en un repositorio público) son gratuitos, y l
 
 ## 8. Hitos
 
-| Hito    | Contenido                                                                                                                                                      |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| M0      | Repositorio, estructura, CI, licencia y decisiones                                                                                                             |
-| M1      | Días hábiles y naturales en régimen administrativo, con datos de 2024 a 2027 revisados a mano contra el BOE, en TypeScript y Python, con la batería compartida |
-| M2      | Meses y años, varios territorios (30.6), registro electrónico (31), extraNonWorkingDays y la explicación de cada cálculo                                       |
-| M3      | Régimen procesal civil                                                                                                                                         |
-| M4      | Lector del BOE y la Action anual que propone los datos                                                                                                         |
-| M5      | Publicación en npm y PyPI, web de la calculadora y README con ejemplos                                                                                         |
-| Después | Festivos locales (Andalucía primero), plazos por horas, otros órdenes jurisdiccionales                                                                         |
+| Hito    | Contenido                                                                                                                                                                                                  |
+| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M0 ✅   | Repositorio, estructura, CI, licencia y decisiones                                                                                                                                                         |
+| M1 ✅   | Días hábiles y naturales en régimen administrativo, con datos de 2024 a 2027 revisados a mano contra el BOE, en TypeScript y Python, con la batería compartida                                             |
+| M2 ✅   | Meses y años, varios territorios (30.6), municipios por su código del INE, registro electrónico (31), extraNonWorkingDays y la explicación de cada cálculo, igual palabra por palabra en los dos lenguajes |
+| M3 ✅   | Régimen procesal civil, con las actuaciones urgentes (agosto cuenta) y el plazo de gracia hasta las 15:00 del día hábil siguiente (LEC, art. 135.5)                                                        |
+| M4      | Lector del BOE (✅) y la Action anual que propone los datos                                                                                                                                                |
+| M5      | Publicación en npm y PyPI, web de la calculadora y README con ejemplos                                                                                                                                     |
+| Después | Festivos locales (Andalucía primero), plazos por horas, otros órdenes jurisdiccionales                                                                                                                     |
