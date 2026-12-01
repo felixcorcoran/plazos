@@ -1,0 +1,79 @@
+name: BOE calendar
+
+# Every Monday from October to January, look for next year's calendar of
+# non-working days in the BOE and, when it is out, propose its data in a pull
+# request for a person to review against the BOE (decisión 0005). Nothing is
+# published from here.
+on:
+  schedule:
+    - cron: "17 8 * 10,11,12,1 1"
+  workflow_dispatch:
+    inputs:
+      year:
+        description: "Year to look for (by default, next year from September on)"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+
+      - name: Look for the resolution in the BOE
+        id: find
+        run: |
+          args=()
+          if [ -n "${{ inputs.year }}" ]; then args+=(--year "${{ inputs.year }}"); fi
+          python tools/boe/update_year.py "${args[@]}" --body "$RUNNER_TEMP/body.md" >> "$GITHUB_OUTPUT"
+
+      - name: Stop if it was already proposed
+        id: branch
+        if: steps.find.outputs.found != ''
+        run: |
+          branch="boe/calendario-${{ steps.find.outputs.year }}"
+          echo "name=$branch" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code origin "refs/heads/$branch" > /dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Copy the data into both packages and test it
+        if: steps.find.outputs.found != '' && steps.branch.outputs.exists != 'true'
+        run: |
+          python tools/sync_data.py
+          npx --yes prettier@3.10.1 --write packages/js/src/data.generated.ts
+          cd packages/py
+          uv sync --locked
+          uv run pytest -q
+          uv run pytest -q ../../tools/boe
+
+      - name: Open a pull request (or an issue if Actions may not open one)
+        if: steps.find.outputs.found != '' && steps.branch.outputs.exists != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.branch.outputs.name }}
+          YEAR: ${{ steps.find.outputs.year }}
+          REF: ${{ steps.find.outputs.found }}
+        run: |
+          git switch -c "$BRANCH"
+          git add data tools/boe/fixtures packages/js/src/data.generated.ts packages/py/src/plazos_es/data
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Add the $YEAR calendar of non-working days from $REF"
+          git push -u origin "$BRANCH"
+          title="Calendario de días inhábiles de $YEAR ($REF)"
+          if ! gh pr create --title "$title" --body-file "$RUNNER_TEMP/body.md" --base main --head "$BRANCH"; then
+            compare="${{ github.server_url }}/${{ github.repository }}/compare/main...$BRANCH?expand=1"
+            { echo "La rama \`$BRANCH\` tiene los datos. Abre el pull request desde $compare"; echo; cat "$RUNNER_TEMP/body.md"; } > "$RUNNER_TEMP/issue.md"
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/issue.md"
+          fi

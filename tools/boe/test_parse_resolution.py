@@ -17,11 +17,11 @@ import parse_resolution as reader
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = Path(__file__).parent / "fixtures"
+# Every year in data/ and the resolution it was read from: a new year is tested
+# as soon as its data and its saved XML are added.
 RESOLUTIONS = {
-    2024: "BOE-A-2023-23637",
-    2025: "BOE-A-2024-26935",
-    2026: "BOE-A-2025-23702",
-    2027: "BOE-A-2026-23826",
+    int(path.stem): next(iter(json.loads(path.read_text(encoding="utf-8"))["sources"]))
+    for path in sorted((ROOT / "data").glob("[0-9][0-9][0-9][0-9].json"))
 }
 TERRITORIES = {
     t["code"]
@@ -69,3 +69,38 @@ def test_names_with_a_shared_word_are_told_apart() -> None:
         "ES-CL",
         "ES-CM",
     ]
+
+
+# ------------------------------------------------------- finding a new year
+
+import update_year  # noqa: E402
+
+
+def summary_fixture() -> bytes:
+    return (FIXTURES / "sumario-20261114.json").read_bytes()
+
+
+def test_the_resolution_is_found_in_a_daily_summary() -> None:
+    summary = json.loads(summary_fixture())
+    assert update_year.find_in_summary(summary, 2027) == "BOE-A-2026-23826"
+    assert update_year.find_in_summary(summary, 2028) is None
+
+
+def test_finding_walks_back_from_the_newest_day_and_skips_days_without_a_boe() -> None:
+    asked: list[str] = []
+
+    def get(url: str, accept: str) -> bytes | None:
+        asked.append(url[-8:])
+        return summary_fixture() if url.endswith("20261114") else None
+
+    found = update_year.find(2027, date(2026, 11, 10), date(2026, 11, 16), get)
+    assert found == "BOE-A-2026-23826"
+    assert asked == ["20261116", "20261115", "20261114"]
+
+
+def test_the_pull_request_lists_every_day_for_review() -> None:
+    xml = (FIXTURES / "BOE-A-2026-23826.xml").read_text(encoding="utf-8")
+    body = update_year.pull_request_body(reader.parse(xml))
+    assert "BOE-A-2026-23826" in body
+    assert "| 2027-03-29 | ES-CT, ES-IB, ES-NC, ES-PV, ES-RI, ES-VC | ES-CT-ARAN |" in body
+    assert "- [ ] Cada fecha y cada comunidad coinciden con el anexo del BOE." in body
