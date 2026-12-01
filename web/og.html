@@ -1,0 +1,105 @@
+<!doctype html>
+<!--
+  Source of web/og.png, the preview shown when a link to the calculator is
+  shared (1200 × 630). To redraw it: open this page at that size and take a
+  screenshot, for example with Playwright.
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Public Sans";
+        src: url("../node_modules/@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2")
+          format("woff2");
+        font-weight: 100 900;
+      }
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        background: #f7f7f5;
+        color: #1d2126;
+        font-family: "Public Sans", sans-serif;
+        font-variant-numeric: tabular-nums;
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 64px;
+        align-items: center;
+        padding: 0 88px;
+        box-sizing: border-box;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 34px;
+        font-weight: 700;
+        margin: 0 0 44px;
+      }
+      .mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 7px;
+        background: #8a1c2b;
+      }
+      h1 {
+        font-size: 64px;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin: 0 0 28px;
+      }
+      p {
+        font-size: 28px;
+        line-height: 1.4;
+        color: #5d636b;
+        margin: 0;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #dcdedb;
+        border-radius: 20px;
+        padding: 36px;
+      }
+      .label {
+        font-size: 22px;
+        color: #5d636b;
+      }
+      .due {
+        font-size: 44px;
+        font-weight: 750;
+        color: #8a1c2b;
+        margin: 6px 0 26px;
+        line-height: 1.1;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 21px;
+        padding: 9px 0;
+        border-top: 1px solid #eeeeea;
+      }
+      .row span:last-child {
+        color: #5d636b;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <div class="brand"><span class="mark"></span>plazos</div>
+      <h1>Calcula cuándo vence un plazo legal en España</h1>
+      <p>
+        Días hábiles, meses y años con los calendarios oficiales del BOE y la
+        explicación de cada día.
+      </p>
+    </div>
+    <div class="card">
+      <div class="label">10 días hábiles · Galicia</div>
+      <div class="due">25 de marzo de 2026</div>
+      <div class="row"><span>11–13 mar</span><span>Días 1 a 3</span></div>
+      <div class="row"><span>14–15 mar</span><span>Fin de semana</span></div>
+      <div class="row"><span>19 mar</span><span>Inhábil en Galicia</span></div>
+      <div class="row"><span>25 mar</span><span>Vence</span></div>
+    </div>
+  </body>
+</html>

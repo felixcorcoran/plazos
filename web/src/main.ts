@@ -8,6 +8,7 @@ import {
   type Unit,
 } from "../../packages/js/src/index.js";
 import { TERRITORIES } from "../../packages/js/src/data.generated.js";
+import { deadlineIcs } from "./ics.js";
 import { UI } from "./i18n.js";
 
 // ------------------------------------------------------------------ state
@@ -476,11 +477,59 @@ function renderResult(s: State): void {
       <h2 id="steps-title">${t.explanation}</h2>
       <ol class="steps">${grouped(result.steps, s.lang)}</ol>
     </section>
-    <button type="button" id="copy" class="copy">${t.copy}</button>`;
+    <div class="actions">
+      <button type="button" id="ics" class="action">${t.addToCalendar}</button>
+      <button type="button" id="copy" class="action">${t.copy}</button>
+    </div>
+    <p id="action-status" class="status" role="status"></p>`;
+  $("ics").addEventListener("click", () => downloadIcs(s, result));
   $("copy").addEventListener("click", async () => {
-    await navigator.clipboard.writeText(location.href);
-    $("copy").textContent = t.copied;
+    try {
+      await navigator.clipboard.writeText(location.href);
+      $("action-status").textContent = t.copied;
+    } catch {
+      $("action-status").textContent = t.copyFailed;
+    }
   });
+}
+
+function placeName(code: string): string {
+  return TERRITORIES.find((x) => x.code === code)?.name ?? code;
+}
+
+function downloadIcs(s: State, result: DeadlineResult): void {
+  const t = UI[s.lang];
+  const places = [s.territory, s.second]
+    .filter((x, i, all) => x && all.indexOf(x) === i)
+    .map(placeName)
+    .join(", ");
+  const amount = `${s.amount} ${t.units[s.unit]}`;
+  const lines = [
+    t.ics.notified(fullDate(s.from, s.lang)),
+    t.ics.deadline(
+      amount,
+      s.regime === "administrative" ? t.administrative : t.civil,
+      places,
+    ),
+  ];
+  if (result.filingGrace)
+    lines.push(t.grace(fullDate(result.filingGrace.date, s.lang)));
+  lines.push(t.ics.link(location.href));
+  const file = deadlineIcs({
+    lastDay: result.lastDay,
+    title: t.ics.title(amount),
+    description: lines.join("\n"),
+    url: location.href,
+    now: new Date(),
+  });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(
+    new Blob([file], { type: "text/calendar;charset=utf-8" }),
+  );
+  link.download = `plazo-${result.lastDay}.ics`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  $("action-status").textContent = t.icsReady;
 }
 
 function renderFooter(s: State): void {

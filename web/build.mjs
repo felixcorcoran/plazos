@@ -24,8 +24,6 @@ await build({
   loader: { ".woff2": "file", ".woff": "file" },
   assetNames: "fonts/[name]-[hash]",
 });
-await copyFile(
-  new URL("./index.html", import.meta.url),
-  new URL("index.html", out),
-);
+for (const file of ["index.html", "og.png"])
+  await copyFile(new URL(file, import.meta.url), new URL(file, out));
 console.log("web/dist ready");

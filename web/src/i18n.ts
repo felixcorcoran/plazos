@@ -40,7 +40,19 @@ export const UI = {
     },
     days: (n: number) => (n === 1 ? "1 día" : `${n} días`),
     copy: "Copiar enlace a este cálculo",
-    copied: "Enlace copiado",
+    copied: "Enlace copiado.",
+    copyFailed:
+      "No se ha podido copiar: copia la dirección de la barra del navegador.",
+    addToCalendar: "Añadir al calendario",
+    icsReady:
+      "Descargado el archivo .ics: ábrelo para añadir el vencimiento a tu calendario, con un aviso el día antes.",
+    ics: {
+      title: (amount: string) => `Vence el plazo de ${amount}`,
+      notified: (date: string) => `Notificación o publicación: ${date}.`,
+      deadline: (amount: string, regime: string, places: string) =>
+        `Plazo de ${amount}, según la ${regime}, en ${places}.`,
+      link: (url: string) => `Cálculo y explicación: ${url}`,
+    },
     language: "English",
     footer:
       "Calculado en tu navegador con plazos-es. Aplica la regla general de cada ley: una norma especial puede decir otra cosa. No es asesoramiento jurídico.",
@@ -87,7 +99,18 @@ export const UI = {
     },
     days: (n: number) => (n === 1 ? "1 day" : `${n} days`),
     copy: "Copy a link to this result",
-    copied: "Link copied",
+    copied: "Link copied.",
+    copyFailed: "Could not copy: copy the address from the browser bar.",
+    addToCalendar: "Add to calendar",
+    icsReady:
+      "Downloaded the .ics file: open it to add the deadline to your calendar, with a reminder the day before.",
+    ics: {
+      title: (amount: string) => `Deadline of ${amount} runs out`,
+      notified: (date: string) => `Notified or published: ${date}.`,
+      deadline: (amount: string, regime: string, places: string) =>
+        `Deadline of ${amount}, under ${regime}, in ${places}.`,
+      link: (url: string) => `Calculation and explanation: ${url}`,
+    },
     language: "Español",
     footer:
       "Worked out in your browser with plazos-es. It applies each law's general rule: a special rule may say otherwise. Not legal advice.",

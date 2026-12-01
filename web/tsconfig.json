@@ -6,5 +6,7 @@
     "types": [],
     "rootDir": ".."
   },
-  "include": ["src", "../packages/js/src"]
+  "include": ["src", "../packages/js/src"],
+  // The command line runs in Node; the page only uses the library.
+  "exclude": ["../packages/js/src/cli.ts"]
 }

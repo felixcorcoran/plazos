@@ -377,7 +377,7 @@ h2 {
   font-weight: 700;
 }
 .steps .src {
-  margin-left: 0.4rem;
+  /* The space before the link separates it; a margin would indent it when it wraps. */
   font-size: 0.8rem;
   white-space: nowrap;
 }
@@ -388,8 +388,12 @@ h2 {
   }
 }
 
-.copy {
-  align-self: flex-start;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.action {
   min-height: 2.75rem;
   padding: 0 1rem;
   border: 1px solid var(--line);
@@ -400,8 +404,16 @@ h2 {
   font-weight: 600;
   cursor: pointer;
 }
-.copy:hover {
+.action:hover {
   border-color: var(--garnet);
+}
+.status {
+  margin: -0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.status:empty {
+  display: none;
 }
 
 .error {
