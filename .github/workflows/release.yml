@@ -39,7 +39,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test --workspace plazos-es
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.13"
       - working-directory: packages/py
@@ -83,7 +83,7 @@ jobs:
       id-token: write # trusted publishing
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
         with:
           python-version: "3.13"
       - working-directory: packages/py
