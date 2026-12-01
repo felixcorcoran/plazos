@@ -33,7 +33,7 @@ jobs:
           fi
           grep -q "^## $tag$" CHANGELOG.md || { echo "::error::CHANGELOG.md has no section for $tag"; exit 1; }
           echo "version=$tag" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -56,7 +56,7 @@ jobs:
       id-token: write # provenance, and trusted publishing when configured
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
