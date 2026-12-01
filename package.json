@@ -1,0 +1,14 @@
+{
+  "name": "plazos-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/js"
+  ],
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.10.1"
+  }
+}

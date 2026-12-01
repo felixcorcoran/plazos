@@ -1,0 +1,45 @@
+[project]
+name = "plazos-es"
+version = "0.0.0"
+description = "Legal deadlines in Spain: business days, months and years under Ley 39/2015 and the LEC, with the official calendars and an explanation of every step."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Félix Corcoran" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["plazos", "dias habiles", "business days", "spain", "ley 39/2015", "festivos"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Natural Language :: Spanish",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Repository = "https://github.com/felixcorcoran/plazos"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/plazos_es"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

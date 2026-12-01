@@ -17,6 +17,7 @@ Gestorías, despachos, ayuntamientos y cualquier programa que trate con la Admin
 ## 3. Alcance
 
 **Primera versión:**
+
 - Plazos en días hábiles, días naturales, meses y años.
 - Dos regímenes de cómputo, cada uno con su base legal:
   - **Administrativo**: artículo 30 de la Ley 39/2015.
@@ -29,12 +30,14 @@ Gestorías, despachos, ayuntamientos y cualquier programa que trate con la Admin
 - Paquetes en npm y PyPI, y una web con la calculadora.
 
 **Después:**
+
 - Festivos locales, empezando por una comunidad (Andalucía) y con la puerta abierta a contribuciones.
 - Plazos por horas (artículo 30.1).
 - Otros órdenes jurisdiccionales (contencioso, social), cada uno como su propio régimen.
 - Una API HTTP pública.
 
 **Fuera:**
+
 - Plazos sustantivos del Código Civil (prescripción, caducidad), que no excluyen inhábiles y tienen sus propios matices. Se documenta para que nadie use la librería para eso.
 - Asesoramiento jurídico: la librería aplica la regla general; una ley especial puede decir otra cosa, y la documentación lo advierte.
 
@@ -44,26 +47,26 @@ Texto literal en el BOE: Ley 39/2015, [artículo 30](https://www.boe.es/buscar/a
 
 ### Administrativo (Ley 39/2015)
 
-| Regla | Artículo |
-|---|---|
-| Los días son hábiles salvo que una ley diga «naturales». Se excluyen sábados, domingos y festivos | 30.2 |
-| Los días se cuentan desde el siguiente a la notificación o publicación | 30.3 |
-| Meses y años: desde el día siguiente, y vencen el mismo día del mes o año de vencimiento en que se notificó; si ese mes no tiene ese día, el último del mes | 30.4 |
-| Si el último día es inhábil, se prorroga al primer hábil siguiente (también en días naturales, meses y años) | 30.5 |
-| Un día hábil donde vive el interesado e inhábil en la sede del órgano, o al revés, es inhábil | 30.6 |
-| El calendario de inhábiles lo fija cada Administración; el autonómico incluye los locales | 30.7 |
-| En registro electrónico, lo presentado en día inhábil cuenta como presentado a primera hora del siguiente hábil | 31.2.b |
-| El calendario del registro electrónico es solo el de su sede: no se aplica el 30.6 | 31.3 |
+| Regla                                                                                                                                                       | Artículo |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| Los días son hábiles salvo que una ley diga «naturales». Se excluyen sábados, domingos y festivos                                                           | 30.2     |
+| Los días se cuentan desde el siguiente a la notificación o publicación                                                                                      | 30.3     |
+| Meses y años: desde el día siguiente, y vencen el mismo día del mes o año de vencimiento en que se notificó; si ese mes no tiene ese día, el último del mes | 30.4     |
+| Si el último día es inhábil, se prorroga al primer hábil siguiente (también en días naturales, meses y años)                                                | 30.5     |
+| Un día hábil donde vive el interesado e inhábil en la sede del órgano, o al revés, es inhábil                                                               | 30.6     |
+| El calendario de inhábiles lo fija cada Administración; el autonómico incluye los locales                                                                   | 30.7     |
+| En registro electrónico, lo presentado en día inhábil cuenta como presentado a primera hora del siguiente hábil                                             | 31.2.b   |
+| El calendario del registro electrónico es solo el de su sede: no se aplica el 30.6                                                                          | 31.3     |
 
 ### Procesal civil (LEC)
 
-| Regla | Artículo |
-|---|---|
-| Inhábiles: sábados, domingos, del 24 de diciembre al 6 de enero, fiestas nacionales, festivos autonómicos y locales, y agosto | 130.2 |
-| Desde el día siguiente al acto de comunicación; el día del vencimiento cuenta entero | 133.1 |
-| En los plazos por días se excluyen los inhábiles; en actuaciones urgentes, agosto sí cuenta | 133.2 |
-| Meses y años, de fecha a fecha; si no hay día equivalente, el último del mes | 133.3 |
-| Si acaba en inhábil, se prorroga al siguiente hábil | 133.4 |
+| Regla                                                                                                                         | Artículo |
+| ----------------------------------------------------------------------------------------------------------------------------- | -------- |
+| Inhábiles: sábados, domingos, del 24 de diciembre al 6 de enero, fiestas nacionales, festivos autonómicos y locales, y agosto | 130.2    |
+| Desde el día siguiente al acto de comunicación; el día del vencimiento cuenta entero                                          | 133.1    |
+| En los plazos por días se excluyen los inhábiles; en actuaciones urgentes, agosto sí cuenta                                   | 133.2    |
+| Meses y años, de fecha a fecha; si no hay día equivalente, el último del mes                                                  | 133.3    |
+| Si acaba en inhábil, se prorroga al siguiente hábil                                                                           | 133.4    |
 
 ## 5. Arquitectura
 
@@ -89,16 +92,16 @@ plazos/
 import { deadline } from "plazos-es";
 
 const result = deadline({
-  from: "2026-03-10",            // día de la notificación o publicación
+  from: "2026-03-10", // día de la notificación o publicación
   amount: 10,
-  unit: "business-days",         // "business-days" | "calendar-days" | "months" | "years"
-  regime: "administrative",      // "administrative" | "civil-procedure"
-  territories: ["ES-AN"],        // comunidad, isla o municipio; varios = art. 30.6
-  extraNonWorkingDays: [],       // p. ej. festivos locales que aún no están en los datos
+  unit: "business-days", // "business-days" | "calendar-days" | "months" | "years"
+  regime: "administrative", // "administrative" | "civil-procedure"
+  territories: ["ES-AN"], // comunidad, isla o municipio; varios = art. 30.6
+  extraNonWorkingDays: [], // p. ej. festivos locales que aún no están en los datos
 });
 
-result.lastDay;   // "2026-03-24"
-result.steps;     // cada día contado o saltado, con el motivo y la fuente
+result.lastDay; // "2026-03-24"
+result.steps; // cada día contado o saltado, con el motivo y la fuente
 ```
 
 También:
@@ -116,11 +119,18 @@ Un archivo por año, por ejemplo `data/2026.json`:
 {
   "year": 2026,
   "sources": [
-    { "id": "BOE-A-2025-23702", "title": "Calendario de días inhábiles de la AGE para 2026" }
+    {
+      "id": "BOE-A-2025-23702",
+      "title": "Calendario de días inhábiles de la AGE para 2026"
+    }
   ],
   "days": [
     { "date": "2026-01-01", "scope": ["ES"], "source": "BOE-A-2025-23702" },
-    { "date": "2026-03-19", "scope": ["ES-GA", "ES-MC", "ES-PV", "ES-VC", "ES-NC"], "source": "BOE-A-2025-23702" }
+    {
+      "date": "2026-03-19",
+      "scope": ["ES-GA", "ES-MC", "ES-PV", "ES-VC", "ES-NC"],
+      "source": "BOE-A-2025-23702"
+    }
   ]
 }
 ```
@@ -146,12 +156,12 @@ Cero: npm, PyPI y GitHub Actions (en un repositorio público) son gratuitos, y l
 
 ## 8. Hitos
 
-| Hito | Contenido |
-|---|---|
-| M0 | Repositorio, estructura, CI, licencia y decisiones |
-| M1 | Días hábiles y naturales en régimen administrativo, con datos de 2024 a 2027 revisados a mano contra el BOE, en TypeScript y Python, con la batería compartida |
-| M2 | Meses y años, varios territorios (30.6), registro electrónico (31), extraNonWorkingDays y la explicación de cada cálculo |
-| M3 | Régimen procesal civil |
-| M4 | Lector del BOE y la Action anual que propone los datos |
-| M5 | Publicación en npm y PyPI, web de la calculadora y README con ejemplos |
-| Después | Festivos locales (Andalucía primero), plazos por horas, otros órdenes jurisdiccionales |
+| Hito    | Contenido                                                                                                                                                      |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| M0      | Repositorio, estructura, CI, licencia y decisiones                                                                                                             |
+| M1      | Días hábiles y naturales en régimen administrativo, con datos de 2024 a 2027 revisados a mano contra el BOE, en TypeScript y Python, con la batería compartida |
+| M2      | Meses y años, varios territorios (30.6), registro electrónico (31), extraNonWorkingDays y la explicación de cada cálculo                                       |
+| M3      | Régimen procesal civil                                                                                                                                         |
+| M4      | Lector del BOE y la Action anual que propone los datos                                                                                                         |
+| M5      | Publicación en npm y PyPI, web de la calculadora y README con ejemplos                                                                                         |
+| Después | Festivos locales (Andalucía primero), plazos por horas, otros órdenes jurisdiccionales                                                                         |
