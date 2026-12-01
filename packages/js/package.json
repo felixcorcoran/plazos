@@ -24,6 +24,9 @@
       "default": "./dist/index.js"
     }
   },
+  "bin": {
+    "plazos-es": "./dist/cli.js"
+  },
   "files": [
     "dist"
   ],

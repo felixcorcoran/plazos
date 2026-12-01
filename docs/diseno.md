@@ -114,6 +114,7 @@ También:
 - `isBusinessDay(date, options)` y `dayInfo(date, options)`, que dice además por qué un día no cuenta.
 - `nonWorkingDays(year, options)`: los días inhábiles del año que no son sábado ni domingo, con su motivo.
 - `electronicRegistryEffectiveDate(date, options)`: el día en que cuenta una presentación hecha en día inhábil (artículo 31.2.b).
+- El comando `plazos-es` en los dos paquetes, con la misma salida (`conformance/cli.json`): `plazos-es 2026-03-10 10 business-days -r administrative -t ES-AN`.
 
 Los territorios usan códigos ISO 3166-2 (`ES-AN` Andalucía, `ES-CN` Canarias) y, para islas y municipios, códigos propios documentados ([decisión 0006](decisiones/0006-territorios-y-varios-a-la-vez.md)).
 

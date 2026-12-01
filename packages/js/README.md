@@ -27,6 +27,8 @@ for (const step of result.steps) console.log(step.date, step.text);
 // …
 ```
 
+Desde la terminal: `npx plazos-es 2026-03-10 10 business-days -r administrative -t ES-AN` (`--help` para el resto).
+
 También: `isBusinessDay`, `dayInfo`, `nonWorkingDays` y `electronicRegistryEffectiveDate` (artículo 31.2.b).
 
 Documentación, reglas con su artículo, territorios y limitaciones: https://github.com/felixcorcoran/plazos

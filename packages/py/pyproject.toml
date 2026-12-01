@@ -16,6 +16,9 @@ classifiers = [
     "Typing :: Typed",
 ]
 
+[project.scripts]
+plazos-es = "plazos_es.cli:main"
+
 [project.urls]
 Repository = "https://github.com/felixcorcoran/plazos"
 

@@ -70,6 +70,24 @@ También: `isBusinessDay`, `dayInfo` (si un día cuenta y por qué), `nonWorking
 
 Los errores llevan un código estable para tratarlos: `no-data-for-year`, `unknown-territory`, `invalid-date`, `invalid-amount`, `invalid-regime`, `invalid-unit`, `no-territory`.
 
+### Desde la terminal
+
+Los dos paquetes traen el comando `plazos-es`, con la misma salida:
+
+```console
+$ npx plazos-es 2026-03-10 10 business-days -r administrative -t ES-GA
+Vence el 2026-03-25.
+
+2026-03-10  Notificación o publicación el 10 de marzo de 2026. Plazo de 10 días hábiles; se cuenta desde el día siguiente (art. 30.3).
+2026-03-11  Día hábil 1 de 10
+…
+2026-03-19  Inhábil en Galicia (BOE-A-2025-23702)
+…
+2026-03-25  Último día del plazo: 25 de marzo de 2026
+```
+
+Con `pipx run plazos-es` o `uvx plazos-es` en Python. `-q` escribe solo la fecha, `--json` el resultado entero y `--lang en` la explicación en inglés; `plazos-es --help` lista el resto.
+
 ## Lo que no hace
 
 - **Festivos locales**: aún no están en los datos. Se pasan en `extraNonWorkingDays`, y el resultado avisa cuando el territorio es un municipio.

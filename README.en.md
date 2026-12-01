@@ -35,6 +35,16 @@ result.steps; // every day counted or skipped, with its reason and source
 
 In Python the same function takes `from_` (`from` is a keyword) and returns `last_day`. Both implementations give the same result and the same explanation word for word: they pass the same shared tests. Territories are ISO 3166-2 regions (`ES-AN`), Canary islands (`ES-CN-TF`), Arán (`ES-CT-ARAN`) or municipalities by INE code (`INE-29067`). Several territories mean a day non-working in any of them does not count (article 30.6). In civil procedure the result adds `filingGrace`: a filing can still be made until 15:00 on the next working day (LEC article 135.5).
 
+From a terminal, both packages install the same `plazos-es` command:
+
+```console
+$ npx plazos-es 2026-03-10 10 business-days -r administrative -t ES-GA --lang en
+Runs out on 2026-03-25.
+…
+```
+
+(`uvx plazos-es` in Python.) `-q` prints only the date and `--json` the whole result.
+
 ## What it does not do
 
 Local holidays are not in the data yet (pass them in `extraNonWorkingDays`; the result warns). A year without a published calendar is an error, never a guess. Hours, other courts and substantive Civil Code periods are out of scope. It applies each law's general rule; it is not legal advice.

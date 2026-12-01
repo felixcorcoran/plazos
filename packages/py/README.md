@@ -24,6 +24,8 @@ for step in result.steps:
     print(step.date, step.text)
 ```
 
+Desde la terminal: `plazos-es 2026-03-10 10 business-days -r administrative -t ES-AN` o `python -m plazos_es …` (`--help` para el resto).
+
 También: `is_business_day`, `day_info`, `non_working_days` y `electronic_registry_effective_date` (artículo 31.2.b).
 
 Documentación, reglas con su artículo, territorios y limitaciones: https://github.com/felixcorcoran/plazos

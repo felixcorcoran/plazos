@@ -1,0 +1,290 @@
+{
+  "cases": [
+    {
+      "name": "texto en español, con un festivo autonómico",
+      "why": "Galicia, 10 días hábiles: el 19 de marzo es inhábil allí (BOE-A-2025-23702).",
+      "args": [
+        "2026-03-10",
+        "10",
+        "business-days",
+        "-r",
+        "administrative",
+        "-t",
+        "ES-GA"
+      ],
+      "exit": 0,
+      "stdout": "Vence el 2026-03-25.\n\n2026-03-10  Notificación o publicación el 10 de marzo de 2026. Plazo de 10 días hábiles; se cuenta desde el día siguiente (art. 30.3).\n2026-03-11  Día hábil 1 de 10\n2026-03-12  Día hábil 2 de 10\n2026-03-13  Día hábil 3 de 10\n2026-03-14  Sábado (Ley 39/2015, art. 30.2)\n2026-03-15  Domingo (Ley 39/2015, art. 30.2)\n2026-03-16  Día hábil 4 de 10\n2026-03-17  Día hábil 5 de 10\n2026-03-18  Día hábil 6 de 10\n2026-03-19  Inhábil en Galicia (BOE-A-2025-23702)\n2026-03-20  Día hábil 7 de 10\n2026-03-21  Sábado (Ley 39/2015, art. 30.2)\n2026-03-22  Domingo (Ley 39/2015, art. 30.2)\n2026-03-23  Día hábil 8 de 10\n2026-03-24  Día hábil 9 de 10\n2026-03-25  Día hábil 10 de 10\n2026-03-25  Último día del plazo: 25 de marzo de 2026\n"
+    },
+    {
+      "name": "text in English, month from the 31st",
+      "why": "31 de enero + 1 mes: febrero no tiene 31, vence el 28, que es sábado, y pasa al lunes 2 de marzo.",
+      "args": [
+        "2026-01-31",
+        "1",
+        "months",
+        "--regime",
+        "administrative",
+        "--territory",
+        "ES-MD",
+        "--lang",
+        "en"
+      ],
+      "exit": 0,
+      "stdout": "Runs out on 2026-03-02.\n\n2026-01-31  Notified or published on 31 January 2026. Deadline of 1 month, counted from the next day (art. 30.4).\n2026-02-28  The final month has no such day: the deadline ends on its last day\n2026-02-28  Saturday. The last day is non-working: the deadline moves to the next working day (art. 30.5) (Ley 39/2015, art. 30.2)\n2026-03-01  Sunday (Ley 39/2015, art. 30.2)\n2026-03-02  Last day of the deadline: 2 March 2026\n"
+    },
+    {
+      "name": "procesal civil, con el aviso del art. 135.5",
+      "why": "Cinco días hábiles desde el 20 de julio en Madrid; el aviso da hasta las 15:00 del día siguiente.",
+      "args": [
+        "2026-07-20",
+        "5",
+        "business-days",
+        "-r",
+        "civil-procedure",
+        "-t",
+        "ES-MD"
+      ],
+      "exit": 0,
+      "stdout": "Vence el 2026-07-27.\n\n2026-07-20  Notificación o publicación el 20 de julio de 2026. Plazo de 5 días hábiles; se cuenta desde el día siguiente (art. 133.1).\n2026-07-21  Día hábil 1 de 5\n2026-07-22  Día hábil 2 de 5\n2026-07-23  Día hábil 3 de 5\n2026-07-24  Día hábil 4 de 5\n2026-07-25  Sábado (Ley de Enjuiciamiento Civil, art. 130.2)\n2026-07-26  Domingo (Ley de Enjuiciamiento Civil, art. 130.2)\n2026-07-27  Día hábil 5 de 5\n2026-07-27  Último día del plazo: 27 de julio de 2026\n\nAviso: En procesal civil, un escrito sujeto a este plazo puede presentarse hasta las 15:00 del 28 de julio de 2026 (LEC, art. 135.5).\n"
+    },
+    {
+      "name": "solo la fecha, con dos territorios y días añadidos",
+      "why": "Andalucía y Galicia (art. 30.6) con el 12 y el 13 de marzo añadidos, separados por comas.",
+      "args": [
+        "2026-03-10",
+        "10",
+        "business-days",
+        "-r",
+        "administrative",
+        "-t",
+        "ES-AN",
+        "-t",
+        "ES-GA",
+        "-x",
+        "2026-03-12,2026-03-13",
+        "-q"
+      ],
+      "exit": 0,
+      "stdout": "2026-03-27\n"
+    },
+    {
+      "name": "opciones antes de los posicionales",
+      "why": "El orden de los argumentos no importa.",
+      "args": [
+        "-q",
+        "-r",
+        "administrative",
+        "-t",
+        "ES-MD",
+        "2026-03-10",
+        "3",
+        "calendar-days"
+      ],
+      "exit": 0,
+      "stdout": "2026-03-13\n"
+    },
+    {
+      "name": "json",
+      "why": "El resultado entero, con los mismos nombres de campo en los dos lenguajes (los de TypeScript).",
+      "args": [
+        "2026-03-16",
+        "4",
+        "business-days",
+        "-r",
+        "civil-procedure",
+        "-t",
+        "ES-GA",
+        "--json"
+      ],
+      "exit": 0,
+      "json": {
+        "lastDay": "2026-03-23",
+        "steps": [
+          {
+            "kind": "start",
+            "date": "2026-03-16",
+            "text": "Notificación o publicación el 16 de marzo de 2026. Plazo de 4 días hábiles; se cuenta desde el día siguiente (art. 133.1).",
+            "source": {
+              "id": "Ley de Enjuiciamiento Civil, art. 133.1",
+              "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-323"
+            }
+          },
+          {
+            "kind": "counted",
+            "date": "2026-03-17",
+            "text": "Día hábil 1 de 4",
+            "count": 1
+          },
+          {
+            "kind": "counted",
+            "date": "2026-03-18",
+            "text": "Día hábil 2 de 4",
+            "count": 2
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-03-19",
+            "text": "Inhábil en Galicia",
+            "reason": {
+              "kind": "holiday",
+              "text": "Inhábil en Galicia",
+              "territories": ["ES-GA"],
+              "source": {
+                "id": "BOE-A-2025-23702",
+                "title": "Resolución de 18 de noviembre de 2025, de la Secretaría de Estado de Función Pública, por la que se establece a efectos de cómputo de plazos, el calendario de días inhábiles en el ámbito de la Administración General del Estado para el año 2026.",
+                "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-23702"
+              }
+            }
+          },
+          {
+            "kind": "counted",
+            "date": "2026-03-20",
+            "text": "Día hábil 3 de 4",
+            "count": 3
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-03-21",
+            "text": "Sábado",
+            "reason": {
+              "kind": "saturday",
+              "text": "Sábado",
+              "source": {
+                "id": "Ley de Enjuiciamiento Civil, art. 130.2",
+                "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-323"
+              }
+            }
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-03-22",
+            "text": "Domingo",
+            "reason": {
+              "kind": "sunday",
+              "text": "Domingo",
+              "source": {
+                "id": "Ley de Enjuiciamiento Civil, art. 130.2",
+                "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-323"
+              }
+            }
+          },
+          {
+            "kind": "counted",
+            "date": "2026-03-23",
+            "text": "Día hábil 4 de 4",
+            "count": 4
+          },
+          {
+            "kind": "end",
+            "date": "2026-03-23",
+            "text": "Último día del plazo: 23 de marzo de 2026"
+          }
+        ],
+        "warnings": [
+          {
+            "code": "civil-procedure-grace-period",
+            "text": "En procesal civil, un escrito sujeto a este plazo puede presentarse hasta las 15:00 del 24 de marzo de 2026 (LEC, art. 135.5)."
+          }
+        ],
+        "filingGrace": {
+          "date": "2026-03-24",
+          "until": "15:00",
+          "source": {
+            "id": "Ley de Enjuiciamiento Civil, art. 135.5",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2000-323"
+          }
+        }
+      }
+    },
+    {
+      "name": "sin régimen",
+      "why": "No hay régimen por defecto (decisión 0004).",
+      "args": ["2026-03-10", "10", "business-days", "-t", "ES-GA"],
+      "exit": 1,
+      "error": "invalid-regime"
+    },
+    {
+      "name": "sin territorio",
+      "args": ["2026-03-10", "10", "business-days", "-r", "administrative"],
+      "exit": 1,
+      "error": "no-territory"
+    },
+    {
+      "name": "cantidad no entera",
+      "args": [
+        "2026-03-10",
+        "1.5",
+        "business-days",
+        "-r",
+        "administrative",
+        "-t",
+        "ES-GA"
+      ],
+      "exit": 1,
+      "error": "invalid-amount"
+    },
+    {
+      "name": "unidad desconocida",
+      "args": [
+        "2026-03-10",
+        "10",
+        "days",
+        "-r",
+        "administrative",
+        "-t",
+        "ES-GA"
+      ],
+      "exit": 1,
+      "error": "invalid-unit"
+    },
+    {
+      "name": "año sin datos",
+      "args": [
+        "2030-03-10",
+        "10",
+        "business-days",
+        "-r",
+        "administrative",
+        "-t",
+        "ES-GA"
+      ],
+      "exit": 1,
+      "error": "no-data-for-year"
+    },
+    {
+      "name": "faltan argumentos",
+      "why": "Uso incorrecto: código 2 y la ayuda.",
+      "args": ["2026-03-10", "10"],
+      "exit": 2
+    },
+    {
+      "name": "idioma desconocido",
+      "args": [
+        "2026-03-10",
+        "10",
+        "business-days",
+        "-r",
+        "administrative",
+        "-t",
+        "ES-GA",
+        "--lang",
+        "fr"
+      ],
+      "exit": 2
+    },
+    {
+      "name": "opción desconocida",
+      "args": [
+        "2026-03-10",
+        "10",
+        "business-days",
+        "-r",
+        "administrative",
+        "-t",
+        "ES-GA",
+        "--nope"
+      ],
+      "exit": 2
+    }
+  ]
+}
