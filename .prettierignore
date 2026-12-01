@@ -1,2 +1,5 @@
 packages/py
 dist
+data/*.json
+tools/boe/fixtures
+packages/py/src/plazos_es/data

@@ -1,0 +1,312 @@
+{
+  "year": 2024,
+  "sources": {
+    "BOE-A-2023-23637": {
+      "title": "Resolución de 16 de noviembre de 2023, de la Secretaría de Estado de Función Pública, por la que se establece a efectos de cómputo de plazos, el calendario de días inhábiles en el ámbito de la Administración General del Estado para el año 2024.",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-23637"
+    }
+  },
+  "days": [
+    {
+      "date": "2024-01-01",
+      "in": [
+        "ES"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-02-02",
+      "in": [
+        "ES-CN-TF"
+      ],
+      "note": "Fiesta insular de Tenerife",
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-02-13",
+      "in": [
+        "ES-EX"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-02-28",
+      "in": [
+        "ES-AN"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-03-01",
+      "in": [
+        "ES-IB"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-03-19",
+      "in": [
+        "ES-MC",
+        "ES-VC"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-03-28",
+      "in": [
+        "ES-AN",
+        "ES-AR",
+        "ES-AS",
+        "ES-CB",
+        "ES-CE",
+        "ES-CL",
+        "ES-CM",
+        "ES-CN",
+        "ES-EX",
+        "ES-GA",
+        "ES-IB",
+        "ES-MC",
+        "ES-MD",
+        "ES-ML",
+        "ES-NC",
+        "ES-PV",
+        "ES-RI"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-03-29",
+      "in": [
+        "ES"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-04-01",
+      "in": [
+        "ES-CB",
+        "ES-CT",
+        "ES-IB",
+        "ES-NC",
+        "ES-PV",
+        "ES-RI",
+        "ES-VC"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-04-23",
+      "in": [
+        "ES-AR",
+        "ES-CL"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-05-01",
+      "in": [
+        "ES"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-05-02",
+      "in": [
+        "ES-MD"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-05-17",
+      "in": [
+        "ES-GA"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-05-30",
+      "in": [
+        "ES-CM",
+        "ES-CN"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-05-31",
+      "in": [
+        "ES-CM"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-06-10",
+      "in": [
+        "ES-RI"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-06-17",
+      "in": [
+        "ES-CE",
+        "ES-ML"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-06-17",
+      "in": [
+        "ES-CT-ARAN"
+      ],
+      "note": "Fiesta de Arán",
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-06-24",
+      "in": [
+        "ES-CT",
+        "ES-VC"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-07-25",
+      "in": [
+        "ES-CB",
+        "ES-GA",
+        "ES-MD",
+        "ES-NC",
+        "ES-PV"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-08-05",
+      "in": [
+        "ES-CE"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-08-05",
+      "in": [
+        "ES-CN-LP"
+      ],
+      "note": "Fiesta insular de La Palma",
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-08-15",
+      "in": [
+        "ES"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-09-09",
+      "in": [
+        "ES-AS"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-09-09",
+      "in": [
+        "ES-CN-GC"
+      ],
+      "note": "Fiesta insular de Gran Canaria",
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-09-11",
+      "in": [
+        "ES-CT"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-09-16",
+      "in": [
+        "ES-CN-LZ",
+        "ES-CN-GR"
+      ],
+      "note": "Fiesta insular de Lanzarote y La Graciosa",
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-09-20",
+      "in": [
+        "ES-CN-FV"
+      ],
+      "note": "Fiesta insular de Fuerteventura",
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-09-24",
+      "in": [
+        "ES-CN-HI"
+      ],
+      "note": "Fiesta insular de El Hierro",
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-10-07",
+      "in": [
+        "ES-CN-GO"
+      ],
+      "note": "Fiesta insular de La Gomera",
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-10-09",
+      "in": [
+        "ES-VC"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-11-01",
+      "in": [
+        "ES"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-12-06",
+      "in": [
+        "ES"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-12-09",
+      "in": [
+        "ES-AN",
+        "ES-AR",
+        "ES-AS",
+        "ES-CL",
+        "ES-EX",
+        "ES-MC",
+        "ES-ML"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-12-25",
+      "in": [
+        "ES"
+      ],
+      "source": "BOE-A-2023-23637"
+    },
+    {
+      "date": "2024-12-26",
+      "in": [
+        "ES-CT"
+      ],
+      "except": [
+        "ES-CT-ARAN"
+      ],
+      "source": "BOE-A-2023-23637"
+    }
+  ]
+}
