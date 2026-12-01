@@ -2,6 +2,8 @@
 
 [Read in English](README.en.md)
 
+[![CI](https://github.com/felixcorcoran/plazos/actions/workflows/ci.yml/badge.svg)](https://github.com/felixcorcoran/plazos/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/plazos-es)](https://www.npmjs.com/package/plazos-es) [![PyPI](https://img.shields.io/pypi/v/plazos-es)](https://pypi.org/project/plazos-es/) [![MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
+
 Calcula cuándo vence un plazo legal en España. Dada una fecha y un plazo («10 días hábiles», «1 mes»), devuelve el último día para cumplirlo y explica cada día que cuenta o se salta, con su motivo y su fuente en el BOE.
 
 Para TypeScript y Python (`plazos-es` en npm y PyPI), sin dependencias, con los calendarios oficiales de 2024 a 2027 dentro y sin conexión a internet al calcular. Y una [calculadora web](https://felixcorcoran.github.io/plazos/) que la usa en el navegador.
@@ -104,6 +106,7 @@ Salen de la resolución anual del BOE con el calendario de días inhábiles a ef
 - [Diseño](docs/diseno.md): alcance, reglas con su artículo, arquitectura, API, datos, calidad e hitos.
 - [9 decisiones de arquitectura](docs/decisiones/README.md), cada una con su contexto y lo que se descartó.
 - `packages/js` y `packages/py`: las dos implementaciones. `web/`: la calculadora. `tools/boe/`: el lector del BOE.
+- [Cómo contribuir](CONTRIBUTING.md): avisar de un día mal, festivos locales y las reglas del proyecto.
 - [Cómo publicar](docs/publicar.md): la web, npm, PyPI y la revisión de cada año.
 
 El código y los commits van en inglés; la documentación, en español ([decisión 0009](docs/decisiones/0009-codigo-en-ingles-documentacion-en-espanol.md)).

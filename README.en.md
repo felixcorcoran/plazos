@@ -1,5 +1,7 @@
 # plazos
 
+[![CI](https://github.com/felixcorcoran/plazos/actions/workflows/ci.yml/badge.svg)](https://github.com/felixcorcoran/plazos/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/plazos-es)](https://www.npmjs.com/package/plazos-es) [![PyPI](https://img.shields.io/pypi/v/plazos-es)](https://pypi.org/project/plazos-es/) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 [Leer en español](README.md)
 
 Works out when a legal deadline in Spain runs out. Given a date and a deadline ("10 business days", "1 month"), it returns the last day to meet it and explains every day it counted or skipped, with the reason and its source in the Boletín Oficial del Estado (BOE).

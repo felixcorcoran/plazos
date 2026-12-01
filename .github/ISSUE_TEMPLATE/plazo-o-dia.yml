@@ -1,0 +1,32 @@
+name: Un plazo o un día inhábil no cuadra
+description: Un festivo que falta o sobra, o un plazo que no vence cuando debería.
+body:
+  - type: textarea
+    id: entrada
+    attributes:
+      label: Qué has calculado
+      description: El enlace de la calculadora, el comando o el código con sus opciones.
+      placeholder: "plazos-es 2026-03-10 10 business-days -r administrative -t ES-GA"
+    validations:
+      required: true
+  - type: input
+    id: obtenido
+    attributes:
+      label: Qué da
+      placeholder: "2026-03-25"
+    validations:
+      required: true
+  - type: input
+    id: esperado
+    attributes:
+      label: Qué debería dar
+      placeholder: "2026-03-26"
+    validations:
+      required: true
+  - type: textarea
+    id: fuente
+    attributes:
+      label: Por qué, con la fuente
+      description: El día que falta o sobra y el enlace al BOE o al boletín autonómico que lo dice.
+    validations:
+      required: true
