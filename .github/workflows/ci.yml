@@ -26,6 +26,8 @@ jobs:
       - run: npm run typecheck --workspace plazos-es
       - run: npm test --workspace plazos-es
       - run: npm run build --workspace plazos-es
+      - run: npm run web:typecheck
+      - run: npm run web:build
 
   python:
     name: Python ${{ matrix.python }}

@@ -1,0 +1,425 @@
+@import "@fontsource-variable/public-sans";
+
+/*
+ * Garnet on paper: the colour of official seals and the Spanish passport,
+ * used only where the eye should go (the due date, the selected control).
+ * Everything else is ink and grey.
+ */
+:root {
+  --paper: #f7f7f5;
+  --card: #ffffff;
+  --ink: #1d2126;
+  --muted: #5d636b;
+  --line: #dcdedb;
+  --soft: #eeeeea;
+  --garnet: #8a1c2b;
+  --garnet-ink: #ffffff;
+  --garnet-soft: #f6e7e9;
+  --hatch: repeating-linear-gradient(
+    135deg,
+    #e3e4e0 0 3px,
+    transparent 3px 7px
+  );
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #17191c;
+    --card: #1f2226;
+    --ink: #eceeef;
+    --muted: #a5abb2;
+    --line: #33373d;
+    --soft: #2a2e33;
+    --garnet: #e0798a;
+    --garnet-ink: #17191c;
+    --garnet-soft: #3a2428;
+    --hatch: repeating-linear-gradient(
+      135deg,
+      #3a3e44 0 3px,
+      transparent 3px 7px
+    );
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.5 "Public Sans Variable",
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  color: var(--garnet);
+  font-weight: 600;
+  text-decoration: none;
+}
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 2px solid var(--garnet);
+  outline-offset: 2px;
+}
+
+.top,
+main,
+.footer {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+.mark {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 3px;
+  background: var(--garnet);
+  box-shadow: inset 0.35rem 0.35rem 0 -0.15rem var(--paper);
+}
+.lang {
+  min-height: 2.75rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lang:hover {
+  color: var(--ink);
+}
+
+.intro {
+  max-width: 40rem;
+  padding: 1.5rem 0 1.75rem;
+}
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+.intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.layout {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (min-width: 60rem) {
+  .layout {
+    grid-template-columns: 22rem 1fr;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.field > span,
+.field > legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.field small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+.row input {
+  width: 5.5rem;
+}
+.row select {
+  flex: 1;
+}
+input,
+select {
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+input:focus,
+select:focus {
+  border-color: var(--garnet);
+}
+.choice {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  min-height: 2.25rem;
+  font-size: 0.95rem;
+}
+.choice input {
+  min-height: auto;
+  accent-color: var(--garnet);
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.choice.sub {
+  padding-left: 1.6rem;
+  color: var(--muted);
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+.due {
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  background: var(--garnet);
+  color: var(--garnet-ink);
+}
+.due .label {
+  margin: 0;
+  font-weight: 600;
+  opacity: 0.85;
+}
+.due .date {
+  margin: 0.1rem 0 0;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.due .date::first-letter {
+  text-transform: uppercase;
+}
+.due .grace,
+.due .warning {
+  margin: 0.75rem 0 0;
+  font-size: 0.92rem;
+}
+.due .warning::before {
+  content: "⚠ ";
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.legend i {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 3px;
+}
+
+.months {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.gap {
+  align-self: center;
+  color: var(--muted);
+  font-size: 1.5rem;
+}
+.month {
+  border-collapse: separate;
+  border-spacing: 3px;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.month caption {
+  padding: 0 0 0.35rem 0.3rem;
+  text-align: left;
+  font-weight: 700;
+}
+.month caption::first-letter {
+  text-transform: uppercase;
+}
+.month th {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.month td {
+  width: 2.1rem;
+  height: 2.1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.d.counted,
+.d.range,
+.legend .counted {
+  background: var(--soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+.d.weekend,
+.d.skipped,
+.legend .skipped {
+  background: var(--hatch);
+}
+.d.skipped {
+  color: var(--garnet);
+  font-weight: 600;
+}
+.d.notified,
+.legend .notified {
+  box-shadow: inset 0 0 0 2px var(--ink);
+  color: var(--ink);
+}
+.d.last,
+.legend .last {
+  background: var(--garnet);
+  color: var(--garnet-ink);
+  font-weight: 800;
+}
+.d.grace,
+.legend .grace {
+  box-shadow: inset 0 0 0 2px var(--garnet);
+  color: var(--garnet);
+  font-weight: 700;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.93rem;
+}
+.steps li:first-child {
+  border-top: 0;
+}
+.steps .when {
+  color: var(--muted);
+}
+.steps .skipped .what,
+.steps .extended .what {
+  color: var(--muted);
+}
+.steps .end .what {
+  font-weight: 700;
+}
+.steps .src {
+  margin-left: 0.4rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+@media (max-width: 30rem) {
+  .steps li {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}
+
+.copy {
+  align-self: flex-start;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.copy:hover {
+  border-color: var(--garnet);
+}
+
+.error {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--garnet);
+  border-radius: 12px;
+  background: var(--garnet-soft);
+}
+
+.footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  padding-bottom: 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.footer p {
+  max-width: 48rem;
+  margin: 0.3rem 0;
+}

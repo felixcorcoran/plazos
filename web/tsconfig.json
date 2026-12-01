@@ -1,0 +1,10 @@
+{
+  "extends": "../packages/js/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": [],
+    "rootDir": ".."
+  },
+  "include": ["src", "../packages/js/src"]
+}

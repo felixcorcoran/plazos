@@ -1,14 +1,19 @@
 {
   "name": "plazos-monorepo",
   "private": true,
+  "type": "module",
   "workspaces": [
     "packages/js"
   ],
   "scripts": {
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "web:build": "node web/build.mjs",
+    "web:typecheck": "tsc -p web/tsconfig.json"
   },
   "devDependencies": {
+    "@fontsource-variable/public-sans": "5.2.6",
+    "esbuild": "0.25.12",
     "prettier": "3.10.1"
   }
 }
