@@ -12,8 +12,8 @@
     "web:typecheck": "tsc -p web/tsconfig.json"
   },
   "devDependencies": {
-    "@fontsource-variable/public-sans": "5.2.6",
-    "esbuild": "0.25.12",
+    "@fontsource-variable/public-sans": "5.3.0",
+    "esbuild": "0.28.2",
     "prettier": "3.10.1"
   }
 }
