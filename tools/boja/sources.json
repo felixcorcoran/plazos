@@ -1,0 +1,13 @@
+{
+  "description": "Las publicaciones del BOJA de las que salen los festivos locales de Andalucía, por año: la resolución con el anexo de fiestas locales y, en orden, las que la corrigen o completan. El texto de cada una está en fixtures/, sacado del PDF con «pdftotext -layout».",
+  "years": {
+    "2026": {
+      "resolution": "BOJA-2025-197-28",
+      "amendments": ["BOJA-2025-247-46", "BOJA-2026-32-52", "BOJA-2026-33-31", "BOJA-2026-79-19"]
+    },
+    "2027": {
+      "resolution": "BOJA-2026-210-25",
+      "amendments": []
+    }
+  }
+}

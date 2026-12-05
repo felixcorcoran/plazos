@@ -63,10 +63,10 @@ jobs:
           python tools/sync_data.py
           npx --yes prettier@3.10.1 --write packages/js/src/data.generated.ts
           git diff --exit-code
-      - name: The reader reproduces data/ from the saved BOE resolutions
+      - name: The readers reproduce data/ from the saved BOE and BOJA texts
         working-directory: packages/py
         run: |
           uv sync --locked
           uv run ruff check ../../tools
           uv run ruff format --check ../../tools
-          uv run pytest -q ../../tools/boe
+          uv run pytest -q ../../tools/boe ../../tools/boja

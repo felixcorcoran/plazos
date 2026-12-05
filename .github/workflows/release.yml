@@ -46,7 +46,7 @@ jobs:
         run: |
           uv sync --locked
           uv run pytest -q
-          uv run pytest -q ../../tools/boe
+          uv run pytest -q ../../tools/boe ../../tools/boja
 
   npm:
     needs: check
