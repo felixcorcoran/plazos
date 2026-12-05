@@ -22,7 +22,13 @@ export const UI = {
     communities: "Comunidades y ciudades autónomas",
     islands: "Islas de Canarias",
     other: "Otros",
-    extra: "Festivos locales u otros días inhábiles",
+    municipality: "Municipio de Andalucía",
+    municipalityHint:
+      "Opcional: cuenta sus dos fiestas locales. Escribe el nombre, por ejemplo Málaga.",
+    municipalityUnknown:
+      "No hay ningún municipio de Andalucía con ese nombre: elige uno de la lista.",
+    extra:
+      "Otros días inhábiles (festivos locales fuera de Andalucía, por ejemplo)",
     extraHint:
       "Fechas separadas por comas, por ejemplo 2026-09-08, 2026-10-24.",
     due: "Vence el",
@@ -57,7 +63,7 @@ export const UI = {
     footer:
       "Calculado en tu navegador con plazos-es. Aplica la regla general de cada ley: una norma especial puede decir otra cosa. No es asesoramiento jurídico.",
     sources:
-      "Calendarios: resoluciones anuales de días inhábiles publicadas en el BOE.",
+      "Calendarios: resoluciones anuales de días inhábiles publicadas en el BOE; fiestas locales de Andalucía, del BOJA.",
     code: "Código y documentación",
     error: "Revisa los datos",
   },
@@ -82,7 +88,12 @@ export const UI = {
     communities: "Regions and autonomous cities",
     islands: "Canary Islands",
     other: "Other",
-    extra: "Local holidays or other non-working days",
+    municipality: "Municipality in Andalucía",
+    municipalityHint:
+      "Optional: counts its two local holidays. Type its name, such as Málaga.",
+    municipalityUnknown:
+      "There is no municipality in Andalucía with that name: choose one from the list.",
+    extra: "Other non-working days (such as local holidays outside Andalucía)",
     extraHint: "Dates separated by commas, such as 2026-09-08, 2026-10-24.",
     due: "Runs out on",
     lastDay: "Last day to file",
@@ -115,7 +126,7 @@ export const UI = {
     footer:
       "Worked out in your browser with plazos-es. It applies each law's general rule: a special rule may say otherwise. Not legal advice.",
     sources:
-      "Calendars: the yearly resolutions of non-working days published in the BOE.",
+      "Calendars: the yearly resolutions of non-working days published in the BOE; local holidays in Andalucía, from the BOJA.",
     code: "Code and documentation",
     error: "Check the details",
   },

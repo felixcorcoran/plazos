@@ -1,6 +1,7 @@
 import {
   PlazosError,
   deadline,
+  municipalities,
   type DeadlineResult,
   type Language,
   type Regime,
@@ -20,6 +21,8 @@ interface State {
   regime: Regime;
   urgent: boolean;
   territory: string;
+  /** A municipality of Andalucía as typed; it counts when territory is ES-AN. */
+  municipality: string;
   second: string;
   extra: string;
   lang: Language;
@@ -50,6 +53,7 @@ function readState(): State {
       q.get("r") === "civil-procedure" ? "civil-procedure" : "administrative",
     urgent: q.get("urg") === "1",
     territory: q.get("t") ?? "ES-MD",
+    municipality: municipalityName(q.get("m") ?? ""),
     second: q.get("t2") ?? "",
     extra: q.get("x") ?? "",
     lang,
@@ -65,10 +69,37 @@ function writeState(s: State): void {
     t: s.territory,
     lang: s.lang,
   });
+  const place = municipalityCode(s);
+  if (place) q.set("m", place);
   if (s.second) q.set("t2", s.second);
   if (s.extra.trim()) q.set("x", s.extra.trim());
   if (s.urgent && s.regime === "civil-procedure") q.set("urg", "1");
   history.replaceState(null, "", `?${q}`);
+}
+
+// ------------------------------------------------------------ municipalities
+
+/** "Málaga", "malaga" and "MÁLAGA" are the same: no accents, case or extra spaces. */
+function plain(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const BY_NAME = new Map(municipalities().map((m) => [plain(m.name), m.code]));
+
+function municipalityName(code: string): string {
+  return municipalities().find((m) => m.code === code)?.name ?? "";
+}
+
+/** The INE code of the municipality typed, if it counts and is one of the list. */
+function municipalityCode(s: State): string | undefined {
+  return s.territory === "ES-AN"
+    ? BY_NAME.get(plain(s.municipality))
+    : undefined;
 }
 
 // ------------------------------------------------------------------ helpers
@@ -166,6 +197,15 @@ function renderForm(s: State): void {
       <span>${t.territory}</span>
       <select id="territory">${territoryOptions(s.lang, s.territory, false)}</select>
     </label>
+    <div class="field" id="municipality-row"${s.territory === "ES-AN" ? "" : " hidden"}>
+      <label for="municipality">${t.municipality}</label>
+      <input type="text" id="municipality" list="municipalities" value="${escape(s.municipality)}" aria-describedby="municipality-hint" autocomplete="off" spellcheck="false">
+      <small id="municipality-hint">${t.municipalityHint}</small>
+      <small id="municipality-error" class="field-error" hidden>${t.municipalityUnknown}</small>
+      <datalist id="municipalities">${municipalities()
+        .map((m) => `<option value="${escape(m.name)}"></option>`)
+        .join("")}</datalist>
+    </div>
     <label class="field">
       <span>${t.second}</span>
       <select id="second">${territoryOptions(s.lang, s.second, true)}</select>
@@ -188,6 +228,7 @@ function stateFromForm(previous: State): State {
     ).value as Regime,
     urgent: $<HTMLInputElement>("urgent").checked,
     territory: $<HTMLSelectElement>("territory").value,
+    municipality: $<HTMLInputElement>("municipality").value,
     second: $<HTMLSelectElement>("second").value,
     extra: $<HTMLInputElement>("extra").value,
   };
@@ -436,10 +477,7 @@ function renderResult(s: State): void {
       amount: s.amount,
       unit: s.unit,
       regime: s.regime,
-      territories:
-        s.second && s.second !== s.territory
-          ? [s.territory, s.second]
-          : [s.territory],
+      territories: places(s),
       extraNonWorkingDays: extra,
       language: s.lang,
       urgent: s.urgent,
@@ -493,23 +531,29 @@ function renderResult(s: State): void {
   });
 }
 
+/** Where the deadline runs: the municipality stands for Andalucía, as it is in it. */
+function places(s: State): string[] {
+  const first = municipalityCode(s) ?? s.territory;
+  return s.second && s.second !== s.territory ? [first, s.second] : [first];
+}
+
 function placeName(code: string): string {
-  return TERRITORIES.find((x) => x.code === code)?.name ?? code;
+  return (
+    TERRITORIES.find((x) => x.code === code)?.name ??
+    (municipalityName(code) || code)
+  );
 }
 
 function downloadIcs(s: State, result: DeadlineResult): void {
   const t = UI[s.lang];
-  const places = [s.territory, s.second]
-    .filter((x, i, all) => x && all.indexOf(x) === i)
-    .map(placeName)
-    .join(", ");
+  const where = places(s).map(placeName).join(", ");
   const amount = `${s.amount} ${t.units[s.unit]}`;
   const lines = [
     t.ics.notified(fullDate(s.from, s.lang)),
     t.ics.deadline(
       amount,
       s.regime === "administrative" ? t.administrative : t.civil,
-      places,
+      where,
     ),
   ];
   if (result.filingGrace)
@@ -551,11 +595,34 @@ function render(all: boolean): void {
   writeState(state);
 }
 
+/**
+ * A name that is not in the list is marked once the person leaves the field,
+ * not while they type; it clears as soon as the name is right.
+ */
+function checkMunicipality(final: boolean): void {
+  const input = $<HTMLInputElement>("municipality");
+  const unknown =
+    state.territory === "ES-AN" &&
+    plain(state.municipality) !== "" &&
+    !municipalityCode(state);
+  if (unknown && !final && input.getAttribute("aria-invalid") !== "true")
+    return;
+  input.setAttribute("aria-invalid", String(unknown));
+  input.setAttribute(
+    "aria-describedby",
+    unknown ? "municipality-hint municipality-error" : "municipality-hint",
+  );
+  $("municipality-error").hidden = !unknown;
+}
+
 $("form").addEventListener("input", () => {
   state = stateFromForm(state);
   $("urgent-row").hidden = state.regime !== "civil-procedure";
+  $("municipality-row").hidden = state.territory !== "ES-AN";
+  checkMunicipality(false);
   render(false);
 });
+$("form").addEventListener("change", () => checkMunicipality(true));
 $("lang").addEventListener("click", () => {
   state = { ...state, lang: state.lang === "es" ? "en" : "es" };
   render(true);
