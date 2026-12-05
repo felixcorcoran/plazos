@@ -3,7 +3,7 @@
 Gracias por querer mejorar `plazos`. Lo más útil, por orden:
 
 1. **Avisar de un día mal**: un festivo que falta o sobra, o un plazo que no da lo que debería. Abre una issue con la plantilla «Un plazo o un día inhábil no cuadra» y el enlace al boletín oficial que lo dice.
-2. **Festivos locales**: el siguiente paso del proyecto, empezando por Andalucía ([diseño](docs/diseno.md), hitos). Cada día tiene que llevar la referencia de su boletín.
+2. **Festivos locales**: los de Andalucía ya están ([decisión 0010](docs/decisiones/0010-festivos-locales-de-andalucia.md)); las demás comunidades, una a una, con un lector como `tools/boja/`. Cada día tiene que llevar la referencia de su boletín. Si ves una corrección del BOJA que falta, abre una issue con el enlace.
 3. **Código**: arreglos y mejoras, con sus pruebas.
 
 ## Reglas del proyecto

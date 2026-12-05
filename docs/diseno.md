@@ -26,12 +26,13 @@ Gestorías, despachos, ayuntamientos y cualquier programa que trate con la Admin
 - Varios territorios a la vez: el del interesado y el del órgano (artículo 30.6).
 - Presentación en registro electrónico en día inhábil (artículo 31.2.b).
 - Días inhábiles añadidos por quien usa la librería (los festivos locales, mientras no estén en los datos).
+- Festivos locales de los municipios de Andalucía, del BOJA (versión 0.2.0, [decisión 0010](decisiones/0010-festivos-locales-de-andalucia.md)).
 - Cada resultado explica su cálculo, día a día y con la fuente.
 - Paquetes en npm y PyPI, y una web con la calculadora.
 
 **Después:**
 
-- Festivos locales, empezando por una comunidad (Andalucía) y con la puerta abierta a contribuciones.
+- Festivos locales de otras comunidades, con la puerta abierta a contribuciones.
 - Plazos por horas (artículo 30.1).
 - Otros órdenes jurisdiccionales (contencioso, social), cada uno como su propio régimen.
 - Una API HTTP pública.
@@ -170,5 +171,6 @@ Cero: npm, PyPI y GitHub Actions (en un repositorio público) son gratuitos, y l
 | M2 ✅   | Meses y años, varios territorios (30.6), municipios por su código del INE, registro electrónico (31), extraNonWorkingDays y la explicación de cada cálculo, igual palabra por palabra en los dos lenguajes |
 | M3 ✅   | Régimen procesal civil, con las actuaciones urgentes (agosto cuenta) y el plazo de gracia hasta las 15:00 del día hábil siguiente (LEC, art. 135.5)                                                        |
 | M4 ✅   | Lector del BOE y la Action anual que busca la resolución en el sumario diario del BOE y propone los datos en un pull request                                                                               |
-| M5      | Paquetes 0.1.0 listos, workflow de publicación, calculadora web y README con ejemplos (✅). Falta lo que necesita las cuentas: [docs/publicar.md](publicar.md)                                             |
-| Después | Festivos locales (Andalucía primero), plazos por horas, otros órdenes jurisdiccionales                                                                                                                     |
+| M5 ✅   | Paquetes 0.1.0 en npm y PyPI, workflow de publicación, calculadora web y README con ejemplos                                                                                                               |
+| M6      | Fiestas locales de Andalucía (785 municipios, 2026 y 2027), leídas del BOJA, y elegir el municipio por su nombre en la web: versión 0.2.0                                                                  |
+| Después | Festivos locales de otras comunidades, plazos por horas, otros órdenes jurisdiccionales                                                                                                                    |

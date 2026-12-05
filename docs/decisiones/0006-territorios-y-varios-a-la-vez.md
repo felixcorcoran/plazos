@@ -18,7 +18,7 @@ Un día puede ser inhábil en todo el país, en una comunidad autónoma, en una 
 ## Consecuencias
 
 - El caso habitual es un solo código; el 30.6 no complica la API, es pasar dos.
-- Pedir un municipio sin datos locales no da error: aplica los nacionales y autonómicos, y el resultado avisa de que faltan los locales.
+- Pedir un municipio sin datos locales no da error: aplica los nacionales y autonómicos, y el resultado avisa de que faltan los locales. Desde la versión 0.2.0, los municipios de Andalucía tienen sus fiestas locales ([decisión 0010](0010-festivos-locales-de-andalucia.md)).
 
 ## Alternativas descartadas
 

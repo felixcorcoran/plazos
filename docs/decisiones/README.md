@@ -13,3 +13,4 @@ Cada decisión explica su contexto, lo que se decidió, sus consecuencias y lo q
 | [0007](0007-cada-resultado-explica-su-calculo.md)         | Cada resultado explica su cálculo                                            | Aceptada |
 | [0008](0008-meses-de-fecha-a-fecha.md)                    | Meses y años, de fecha a fecha                                               | Aceptada |
 | [0009](0009-codigo-en-ingles-documentacion-en-espanol.md) | Código en inglés, documentación en español, licencia MIT                     | Aceptada |
+| [0010](0010-festivos-locales-de-andalucia.md)             | Festivos locales: Andalucía, del BOJA, municipio a municipio                 | Aceptada |

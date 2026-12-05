@@ -49,7 +49,8 @@ def main() -> None:
         "export const MUNICIPALITIES: readonly Municipality[] = "
         f"{json.dumps(municipalities, ensure_ascii=False, indent=2)};",
         "",
-        f"export const LOCAL: readonly LocalYear[] = {json.dumps(local, ensure_ascii=False, indent=2)};",
+        "export const LOCAL: readonly LocalYear[] = "
+        f"{json.dumps(local, ensure_ascii=False, indent=2)};",
         "",
     ]
     JS_OUT.write_text("\n".join(ts), encoding="utf-8")

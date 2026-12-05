@@ -52,6 +52,14 @@ El workflow **Release** comprueba que la etiqueta coincide con la versión de lo
 
 Comprobación: https://www.npmjs.com/package/plazos-es y https://pypi.org/project/plazos-es/.
 
+## Una versión nueva
+
+Igual que el paso 5, con la etiqueta de la versión (`v0.2.0`). La versión de `packages/js/package.json`, `packages/py/pyproject.toml`, `VERSION` en los dos `cli` y la entrada del `CHANGELOG.md` tienen que coincidir; las pruebas lo comprueban.
+
+Mientras npm publique con el token `NPM_TOKEN`, la versión no sale directamente: npm la deja «en espera» y hay que aprobarla con la verificación en dos pasos, como hiciste con la 0.1.0 (`npm login`, luego `npm stage list` para verla y `npm stage approve` para publicarla; `npm help stage` tiene los detalles). Para no tener que hacerlo cada vez, configura el «Trusted publisher» del paso 4: con él, el workflow publica sin token y sin espera.
+
+Comprobación: `npm view plazos-es version` y https://pypi.org/project/plazos-es/ muestran la versión nueva.
+
 ## Cada año
 
-En otoño, la Action **BOE calendar** abre un pull request con el calendario del año siguiente. Revisa cada día contra el BOE (el pull request trae la tabla y la lista), añade la fila en `data/README.md` y fusiónalo. Después sube la versión en `packages/js/package.json`, `packages/py/pyproject.toml` y `CHANGELOG.md` (por ejemplo `0.2.0`, «Calendario de 2028») y publica la versión como en el paso 5.
+En otoño, la Action **BOE calendar** abre un pull request con el calendario del año siguiente. Revisa cada día contra el BOE (el pull request trae la tabla y la lista), añade la fila en `data/README.md` y fusiónalo. Las fiestas locales de Andalucía no tienen Action, porque el BOJA no tiene una API como la del BOE: cuando el BOJA publique la resolución del año siguiente (en octubre) o una corrección, sigue los pasos de [`data/README.md`](../data/README.md#festivos-locales). Después sube la versión (por ejemplo `0.3.0`, «Calendario de 2028») y publícala como se explica arriba.
