@@ -47,6 +47,14 @@ class Warning:
 
 
 @dataclass(frozen=True)
+class Municipality:
+    """A municipality with its INE code, such as ``Municipality("INE-29067", "Málaga")``."""
+
+    code: str
+    name: str
+
+
+@dataclass(frozen=True)
 class FilingGrace:
     """Civil procedure: a filing can be made until 15:00 on this day (LEC art. 135.5)."""
 

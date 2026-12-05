@@ -7,6 +7,7 @@ import {
   deadline,
   electronicRegistryEffectiveDate,
   isBusinessDay,
+  municipalities,
   nonWorkingDays,
   type DeadlineOptions,
 } from "../src/index.js";
@@ -193,5 +194,58 @@ describe("properties", () => {
     });
     expect(days.map((d) => d.date)).toContain("2026-12-07");
     expect(days.every((d) => d.reason?.kind !== "saturday")).toBe(true);
+  });
+});
+
+describe("local holidays", () => {
+  const admin = (from: string, amount: number, territories: string[]) =>
+    deadline({
+      from,
+      amount,
+      unit: "business-days",
+      regime: "administrative",
+      territories,
+    });
+
+  it("list the 785 municipalities of Andalucía by name", () => {
+    expect(municipalities()).toHaveLength(785);
+    expect(municipalities()).toContainEqual({
+      code: "INE-29067",
+      name: "Málaga",
+    });
+  });
+
+  it("are listed for the year with the BOJA they come from", () => {
+    const days = nonWorkingDays(2026, {
+      regime: "administrative",
+      territories: ["INE-29067"],
+    });
+    const local = days.filter((d) => d.reason?.text.endsWith("fiesta local"));
+    expect(local.map((d) => d.date)).toEqual(["2026-08-19", "2026-09-08"]);
+    expect(local[0]?.reason?.source?.url).toBe(
+      "https://www.juntadeandalucia.es/boja/2025/197/28",
+    );
+  });
+
+  it("warn by name, for the years missing", () => {
+    expect(admin("2026-03-10", 3, ["INE-04043"]).warnings[0]?.text).toBe(
+      "Los festivos locales de Felix para 2026 aún no están en los datos: añádelos en extraNonWorkingDays.",
+    );
+    expect(admin("2025-12-29", 5, ["INE-04043"]).warnings[0]?.text).toBe(
+      "Los festivos locales de Felix para 2025 y 2026 aún no están en los datos: añádelos en extraNonWorkingDays.",
+    );
+    expect(admin("2026-03-10", 1, ["INE-29067"]).warnings).toEqual([]);
+    expect(
+      deadline({
+        from: "2026-03-10",
+        amount: 1,
+        unit: "business-days",
+        regime: "administrative",
+        territories: ["INE-28079"],
+        language: "en",
+      }).warnings[0]?.text,
+    ).toBe(
+      "The local holidays of INE-28079 are not in the data yet: add them in extraNonWorkingDays.",
+    );
   });
 });

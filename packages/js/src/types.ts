@@ -28,6 +28,22 @@ export interface CalendarYear {
   days: readonly CalendarDay[];
 }
 
+/** A municipality with its INE code, such as { code: "INE-29067", name: "Málaga" }. */
+export interface Municipality {
+  code: string;
+  name: string;
+}
+
+/** One file of data/local/<community>/<year>.json: each municipality's local holidays. */
+export interface LocalYear {
+  year: number;
+  region: string;
+  sources: Readonly<Record<string, { title: string; url: string }>>;
+  municipalities: Readonly<
+    Record<string, { days: readonly IsoDate[]; source: string }>
+  >;
+}
+
 /** Where a rule or a non-working day comes from. */
 export interface Source {
   /** "BOE-A-2025-23702", or a law and article such as "Ley 39/2015, art. 30.2". */

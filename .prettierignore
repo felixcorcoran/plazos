@@ -4,3 +4,6 @@ data/*.json
 tools/boe/fixtures
 packages/py/src/plazos_es/data
 web/dist
+data/local
+data/municipalities
+tools/boja/fixtures

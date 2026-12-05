@@ -6,7 +6,12 @@ import {
   toIsoDate,
   toParts,
 } from "./dates.js";
-import { availableYears, whyNonWorking, type DayRules } from "./calendar.js";
+import {
+  availableYears,
+  localWarnings,
+  whyNonWorking,
+  type DayRules,
+} from "./calendar.js";
 import { NoDataForYearError, PlazosError } from "./errors.js";
 import { LAW, T, amountText } from "./messages.js";
 import { resolvePlaces } from "./territories.js";
@@ -172,10 +177,22 @@ export function deadline(options: DeadlineOptions): DeadlineResult {
     date: toIsoDate(last),
     text: t.end(toIsoDate(last)),
   });
-  const result: DeadlineResult = { lastDay: toIsoDate(last), steps, warnings };
+  // Local holidays are only missing for the years the count went through.
+  const grace =
+    rules.regime === "civil-procedure" ? nextWorkingDay(last + 1, rules) : last;
+  const missing = localWarnings(
+    rules.places,
+    toParts(from + 1)[0],
+    toParts(grace)[0],
+    rules.language,
+  );
+  const result: DeadlineResult = {
+    lastDay: toIsoDate(last),
+    steps,
+    warnings: [...missing, ...warnings],
+  };
 
   if (rules.regime === "civil-procedure") {
-    const grace = nextWorkingDay(last + 1, rules);
     const source = {
       id: "Ley de Enjuiciamiento Civil, art. 135.5",
       url: LAW["civil-procedure"].url,
@@ -184,7 +201,7 @@ export function deadline(options: DeadlineOptions): DeadlineResult {
       ...result,
       filingGrace: { date: toIsoDate(grace), until: "15:00", source },
       warnings: [
-        ...warnings,
+        ...result.warnings,
         {
           code: "civil-procedure-grace-period",
           text: t.grace(toIsoDate(grace)),

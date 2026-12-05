@@ -53,6 +53,12 @@ def amount_text(amount: int, unit: Unit, language: Language) -> str:
     return f"{amount} {one if amount == 1 else many}"
 
 
+def _list_of(items: list[int], and_: str) -> str:
+    """'2027', '2027 y 2028', '2027, 2028 y 2029'."""
+    words = [str(i) for i in items]
+    return words[0] if len(words) == 1 else f"{', '.join(words[:-1])} {and_} {words[-1]}"
+
+
 def text(language: Language, key: str, *args: object) -> str:
     es = language == "es"
     match key:
@@ -62,6 +68,22 @@ def text(language: Language, key: str, *args: object) -> str:
             return "Domingo" if es else "Sunday"
         case "holiday":
             return f"Inhábil en {args[0]}" if es else f"Non-working day in {args[0]}"
+        case "local_holiday":
+            return "fiesta local" if es else "local holiday"
+        case "no_local_holidays":
+            name, years = args
+            assert isinstance(years, list)
+            if es:
+                when = f" para {_list_of(years, 'y')}" if years else ""
+                return (
+                    f"Los festivos locales de {name}{when} aún no están en los datos: "
+                    "añádelos en extra_non_working_days."
+                )
+            when = f" for {_list_of(years, 'and')}" if years else ""
+            return (
+                f"The local holidays of {name}{when} are not in the data yet: "
+                "add them in extra_non_working_days."
+            )
         case "extra":
             return (
                 "Día inhábil añadido en extra_non_working_days"

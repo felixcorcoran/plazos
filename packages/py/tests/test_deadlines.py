@@ -5,11 +5,13 @@ from typing import Any
 import pytest
 
 from plazos_es import (
+    Municipality,
     PlazosError,
     day_info,
     deadline,
     electronic_registry_effective_date,
     is_business_day,
+    municipalities,
     non_working_days,
 )
 from tests.conftest import shared_cases
@@ -131,3 +133,44 @@ def test_non_working_days_of_a_year() -> None:
     days = non_working_days(2026, regime="administrative", territories=["ES-AN"])
     assert "2026-12-07" in [d.date for d in days]
     assert all(d.reason is not None and d.reason.kind not in ("saturday", "sunday") for d in days)
+
+
+def _admin(from_: str, amount: int, territories: list[str], language: str = "es") -> Any:
+    return deadline(
+        from_=from_,
+        amount=amount,
+        unit="business-days",
+        regime="administrative",
+        territories=territories,
+        language=language,  # type: ignore[arg-type]
+    )
+
+
+def test_the_785_municipalities_of_andalucia_by_name() -> None:
+    assert len(municipalities()) == 785
+    assert Municipality("INE-29067", "Málaga") in municipalities()
+
+
+def test_local_holidays_are_listed_with_their_boja() -> None:
+    days = non_working_days(2026, regime="administrative", territories=["INE-29067"])
+    local = [d for d in days if d.reason and d.reason.text.endswith("fiesta local")]
+    assert [d.date for d in local] == ["2026-08-19", "2026-09-08"]
+    assert local[0].reason and local[0].reason.source
+    assert local[0].reason.source.url == "https://www.juntadeandalucia.es/boja/2025/197/28"
+
+
+def test_local_warnings_name_the_municipality_and_the_years_missing() -> None:
+    assert _admin("2026-03-10", 3, ["INE-04043"]).warnings[0].text == (
+        "Los festivos locales de Felix para 2026 aún no están en los datos: "
+        "añádelos en extra_non_working_days."
+    )
+    assert (
+        _admin("2025-12-29", 5, ["INE-04043"])
+        .warnings[0]
+        .text.startswith("Los festivos locales de Felix para 2025 y 2026 aún")
+    )
+    assert _admin("2026-03-10", 1, ["INE-29067"]).warnings == ()
+    assert _admin("2026-03-10", 1, ["INE-28079"], "en").warnings[0].text == (
+        "The local holidays of INE-28079 are not in the data yet: "
+        "add them in extra_non_working_days."
+    )

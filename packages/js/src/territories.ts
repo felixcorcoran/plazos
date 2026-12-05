@@ -1,8 +1,19 @@
-import { TERRITORIES } from "./data.generated.js";
+import { MUNICIPALITIES, TERRITORIES } from "./data.generated.js";
 import { PlazosError } from "./errors.js";
-import type { Language, Territory, Warning } from "./types.js";
+import type { Language, Municipality, Territory, Warning } from "./types.js";
 
 const BY_CODE = new Map<string, Territory>(TERRITORIES.map((t) => [t.code, t]));
+const MUNICIPALITY_NAMES = new Map<string, string>(
+  MUNICIPALITIES.map((m) => [m.code, m.name]),
+);
+
+/**
+ * The municipalities whose names are in the data, with their INE code, for
+ * choosing one by name: today the 785 of Andalucía.
+ */
+export function municipalities(): readonly Municipality[] {
+  return MUNICIPALITIES;
+}
 
 /**
  * INE province (first two digits of a municipality code) to its community.
@@ -67,24 +78,14 @@ export function resolvePlaces(
       );
     }
     places.push({ code, chain: [code, ...chainOf(region)] });
-    warnings.push(localWarning(code, language));
     if (region === "ES-CN") warnings.push(islandWarning(language));
   }
   return { places, warnings };
 }
 
+/** "Andalucía", "Málaga"; a municipality not in the data keeps its code. */
 export function territoryName(code: string): string {
-  return BY_CODE.get(code)?.name ?? code;
-}
-
-function localWarning(code: string, language: Language): Warning {
-  return {
-    code: "no-local-holidays",
-    text:
-      language === "es"
-        ? `Los festivos locales de ${code} aún no están en los datos: añádelos en extraNonWorkingDays.`
-        : `The local holidays of ${code} are not in the data yet: add them in extraNonWorkingDays.`,
-  };
+  return BY_CODE.get(code)?.name ?? MUNICIPALITY_NAMES.get(code) ?? code;
 }
 
 function islandWarning(language: Language): Warning {
