@@ -2,6 +2,13 @@
 
 Las dos implementaciones, `plazos-es` en npm y en PyPI, comparten número de versión y calendarios.
 
+## 0.2.0
+
+- Fiestas locales de los 785 municipios de Andalucía en 2026 y 2027, del BOJA: la resolución anual de la Dirección General de Trabajo y sus correcciones. Un municipio (`INE-29067`) las cuenta como inhábiles en los dos regímenes, y la explicación lo dice: «Inhábil en Málaga: fiesta local», con el enlace al BOJA.
+- El aviso `no-local-holidays` solo sale si el plazo pasa por un año sin las fiestas de ese municipio, y dice cuáles.
+- `municipalities()` lista los municipios con su nombre y su código del INE.
+- En la web, al elegir Andalucía se puede escribir el municipio («malaga» vale) y se guarda en el enlace.
+
 ## 0.1.0
 
 Primera versión.

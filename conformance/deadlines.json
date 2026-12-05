@@ -304,7 +304,7 @@
     },
     {
       "name": "municipality-by-ine-code",
-      "why": "Málaga (INE 29067) is in Andalucía: same result as ES-AN, with a warning that its local holidays are not in the data.",
+      "why": "Málaga (INE 29067) is in Andalucía and its local holidays (19 Aug, 8 Sep) are in the data: in March, the same result as ES-AN and no warning.",
       "input": {
         "from": "2026-03-10",
         "amount": 10,
@@ -313,8 +313,96 @@
         "territories": ["INE-29067"]
       },
       "expected": {
-        "lastDay": "2026-03-24",
+        "lastDay": "2026-03-24"
+      }
+    },
+    {
+      "name": "local-holiday-in-malaga",
+      "why": "Notified Mon 17 Aug 2026 in Málaga: 18 counts, Wed 19 is Málaga's local holiday (BOJA 2025/197), then 20 and 21. In ES-AN alone it would end on Thu 20.",
+      "input": {
+        "from": "2026-08-17",
+        "amount": 3,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["INE-29067"]
+      },
+      "expected": {
+        "lastDay": "2026-08-21"
+      }
+    },
+    {
+      "name": "local-holidays-of-two-municipalities",
+      "why": "Málaga and Sevilla (art. 30.6): Wed 22 Apr 2026 is Sevilla's local holiday, so from Mon 20 Apr: 21, 23, 24. Málaga alone would end on Thu 23.",
+      "input": {
+        "from": "2026-04-20",
+        "amount": 3,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["INE-29067", "INE-41091"]
+      },
+      "expected": {
+        "lastDay": "2026-04-24"
+      }
+    },
+    {
+      "name": "local-holidays-missing-for-a-year",
+      "why": "From Mon 29 Dec 2025 in Málaga: 30, 31 Dec, 2, 5 and 7 Jan (1 and 6 Jan are national). The count goes through 2025, which has no local holidays in the data: a warning.",
+      "input": {
+        "from": "2025-12-29",
+        "amount": 5,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["INE-29067"]
+      },
+      "expected": {
+        "lastDay": "2026-01-07",
         "warnings": ["no-local-holidays"]
+      }
+    },
+    {
+      "name": "municipality-that-sent-no-days",
+      "why": "Felix (Almería) sent no local holidays for 2026: Andalucía's calendar applies (11, 12, 13 Mar) with a warning.",
+      "input": {
+        "from": "2026-03-10",
+        "amount": 3,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["INE-04043"]
+      },
+      "expected": {
+        "lastDay": "2026-03-13",
+        "warnings": ["no-local-holidays"]
+      }
+    },
+    {
+      "name": "municipality-outside-andalucia",
+      "why": "Madrid (INE 28079): Comunidad de Madrid's calendar, and a warning, because only Andalucía has local holidays in the data.",
+      "input": {
+        "from": "2026-03-10",
+        "amount": 1,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["INE-28079"]
+      },
+      "expected": {
+        "lastDay": "2026-03-11",
+        "warnings": ["no-local-holidays"]
+      }
+    },
+    {
+      "name": "local-holiday-in-civil-procedure",
+      "why": "LEC art. 130.2 counts the holidays of the locality too: from Fri 4 Sep 2026 in Málaga, Mon 7 counts, Tue 8 is the local holiday, Wed 9 is the last day; filing until 15:00 on Thu 10.",
+      "input": {
+        "from": "2026-09-04",
+        "amount": 2,
+        "unit": "business-days",
+        "regime": "civil-procedure",
+        "territories": ["INE-29067"]
+      },
+      "expected": {
+        "lastDay": "2026-09-09",
+        "filingGrace": "2026-09-10",
+        "warnings": ["civil-procedure-grace-period"]
       }
     },
     {
@@ -504,6 +592,29 @@
         "working": false,
         "reason": "saturday"
       }
+    },
+    {
+      "why": "Wed 19 Aug 2026 is Málaga's local holiday: non-working there.",
+      "input": {
+        "date": "2026-08-19",
+        "regime": "administrative",
+        "territories": ["INE-29067"]
+      },
+      "expected": {
+        "working": false,
+        "reason": "holiday"
+      }
+    },
+    {
+      "why": "The same day is a working day in the rest of Andalucía.",
+      "input": {
+        "date": "2026-08-19",
+        "regime": "administrative",
+        "territories": ["ES-AN"]
+      },
+      "expected": {
+        "working": true
+      }
     }
   ],
   "registry": [
@@ -535,6 +646,16 @@
       },
       "expected": {
         "effectiveDate": "2026-04-07"
+      }
+    },
+    {
+      "why": "Filed on Tue 8 Sep 2026, Málaga's local holiday, in a registry of Málaga: counts as filed on Wed 9 (art. 31.2.b).",
+      "input": {
+        "date": "2026-09-08",
+        "territory": "INE-29067"
+      },
+      "expected": {
+        "effectiveDate": "2026-09-09"
       }
     }
   ],
@@ -911,6 +1032,55 @@
         ]
       },
       "why": "Every step and text, word for word: both implementations must explain the same way (decisión 0007). Read and checked by hand."
+    },
+    {
+      "name": "explained-local-holiday-es",
+      "input": {
+        "from": "2026-08-17",
+        "amount": 3,
+        "unit": "business-days",
+        "regime": "administrative",
+        "territories": ["INE-29067"]
+      },
+      "expected": {
+        "lastDay": "2026-08-21",
+        "steps": [
+          {
+            "kind": "start",
+            "date": "2026-08-17",
+            "text": "Notificación o publicación el 17 de agosto de 2026. Plazo de 3 días hábiles; se cuenta desde el día siguiente (art. 30.3)."
+          },
+          {
+            "kind": "counted",
+            "date": "2026-08-18",
+            "text": "Día hábil 1 de 3"
+          },
+          {
+            "kind": "skipped",
+            "date": "2026-08-19",
+            "text": "Inhábil en Málaga: fiesta local",
+            "reason": "holiday",
+            "source": "BOJA-2025-197-28"
+          },
+          {
+            "kind": "counted",
+            "date": "2026-08-20",
+            "text": "Día hábil 2 de 3"
+          },
+          {
+            "kind": "counted",
+            "date": "2026-08-21",
+            "text": "Día hábil 3 de 3"
+          },
+          {
+            "kind": "end",
+            "date": "2026-08-21",
+            "text": "Último día del plazo: 21 de agosto de 2026"
+          }
+        ],
+        "warnings": []
+      },
+      "why": "A local holiday explained word for word: the municipality's name, «fiesta local» and the BOJA it comes from. Read and checked by hand."
     }
   ]
 }

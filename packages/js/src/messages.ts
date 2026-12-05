@@ -32,6 +32,14 @@ export function amountText(
   return `${amount} ${amount === 1 ? one : many}`;
 }
 
+/** "2027", "2027 y 2028", "2027, 2028 y 2029". */
+function listOf(items: readonly number[], and: string): string {
+  const words = items.map(String);
+  return words.length < 2
+    ? words.join("")
+    : `${words.slice(0, -1).join(", ")} ${and} ${words.at(-1)}`;
+}
+
 /** The article each rule comes from, by regime. */
 export const LAW = {
   administrative: {
@@ -61,6 +69,9 @@ export const T = {
     saturday: "Sábado",
     sunday: "Domingo",
     holiday: (where: string) => `Inhábil en ${where}`,
+    localHoliday: "fiesta local",
+    noLocalHolidays: (name: string, years: readonly number[]) =>
+      `Los festivos locales de ${name}${years.length ? ` para ${listOf(years, "y")}` : ""} aún no están en los datos: añádelos en extraNonWorkingDays.`,
     extra: "Día inhábil añadido en extraNonWorkingDays",
     august: "Agosto es inhábil a efectos procesales (LEC, art. 130.2)",
     christmas: "Del 24 de diciembre al 6 de enero es inhábil a efectos procesales (LEC, art. 130.2)",
@@ -79,6 +90,9 @@ export const T = {
     saturday: "Saturday",
     sunday: "Sunday",
     holiday: (where: string) => `Non-working day in ${where}`,
+    localHoliday: "local holiday",
+    noLocalHolidays: (name: string, years: readonly number[]) =>
+      `The local holidays of ${name}${years.length ? ` for ${listOf(years, "and")}` : ""} are not in the data yet: add them in extraNonWorkingDays.`,
     extra: "Non-working day added in extraNonWorkingDays",
     august: "August is non-working for court proceedings (LEC, art. 130.2)",
     christmas: "24 December to 6 January is non-working for court proceedings (LEC, art. 130.2)",

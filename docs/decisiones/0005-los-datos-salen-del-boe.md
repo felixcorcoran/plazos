@@ -15,7 +15,7 @@ El BOE ofrece esos textos en su [API de datos abiertos](https://www.boe.es/datos
 - **Fuente oficial única para los nacionales y autonómicos**: la resolución anual del BOE. Cada día guarda la referencia de la resolución de la que sale.
 - **Un lector automático propone, una persona revisa**: una GitHub Action programada lee la resolución nueva, genera el JSON del año y abre un pull request. No se publica una versión nueva sin revisarlo contra el BOE.
 - **Si se pide un año sin datos, error claro**, con el año y lo que hay disponible. La librería nunca calcula como si un año sin datos no tuviera festivos.
-- **Los festivos locales llegan por comunidades**, empezando por una, cada uno con la referencia de su boletín autonómico. Mientras tanto, quien la usa puede añadir días con `extraNonWorkingDays`.
+- **Los festivos locales llegan por comunidades**, empezando por una, cada uno con la referencia de su boletín autonómico. Mientras tanto, quien la usa puede añadir días con `extraNonWorkingDays`. Andalucía llegó en la versión 0.2.0 ([decisión 0010](0010-festivos-locales-de-andalucia.md)).
 - **Datos de 2024 en adelante.**
 
 ## Consecuencias

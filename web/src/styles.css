@@ -159,7 +159,11 @@ h1 {
   padding: 0;
   border: 0;
 }
+[hidden] {
+  display: none !important;
+}
 .field > span,
+.field > label,
 .field > legend {
   font-size: 0.9rem;
   font-weight: 600;
@@ -167,6 +171,14 @@ h1 {
 .field small {
   color: var(--muted);
   font-size: 0.8rem;
+}
+.field .field-error {
+  color: var(--garnet);
+  font-weight: 600;
+}
+.field input[aria-invalid="true"] {
+  border-color: var(--garnet);
+  box-shadow: inset 4px 0 0 var(--garnet);
 }
 .row {
   display: flex;

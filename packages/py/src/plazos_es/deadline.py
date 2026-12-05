@@ -6,7 +6,7 @@ import calendar as _calendar
 from collections.abc import Iterable
 from datetime import date
 
-from plazos_es.calendar import DayRules, available_years, why_non_working
+from plazos_es.calendar import DayRules, available_years, local_warnings, why_non_working
 from plazos_es.dates import from_day_number, to_day_number, to_iso_date
 from plazos_es.errors import NoDataForYearError, PlazosError
 from plazos_es.messages import LAW, amount_text, text
@@ -148,9 +148,20 @@ def deadline(
     last_iso = to_iso_date(last)
     steps.append(Step("end", last_iso, text(lang, "end", last_iso)))
 
+    # Local holidays are only missing for the years the count went through.
+    grace_number = _next_working_day(last + 1, rules) if rules.regime == "civil-procedure" else last
+    warnings = [
+        *local_warnings(
+            rules.places,
+            from_day_number(start + 1).year,
+            from_day_number(grace_number).year,
+            lang,
+        ),
+        *warnings,
+    ]
     grace: FilingGrace | None = None
     if rules.regime == "civil-procedure":
-        grace_day = to_iso_date(_next_working_day(last + 1, rules))
+        grace_day = to_iso_date(grace_number)
         grace = FilingGrace(
             grace_day,
             "15:00",

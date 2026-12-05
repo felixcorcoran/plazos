@@ -11,7 +11,7 @@ from plazos_es.dates import from_day_number, to_day_number
 from plazos_es.errors import NoDataForYearError
 from plazos_es.messages import LAW, text
 from plazos_es.territories import Place, territory_name
-from plazos_es.types import Language, Reason, Regime, Source
+from plazos_es.types import Language, Reason, Regime, Source, Warning
 
 _DATA = resources.files("plazos_es.data")
 YEARS: dict[int, dict[str, Any]] = {}
@@ -22,6 +22,23 @@ for _path in sorted(_DATA.iterdir(), key=lambda p: p.name):
         YEARS[_calendar["year"]] = _calendar
         for _day in _calendar["days"]:
             DAYS.setdefault(to_day_number(_day["date"]), []).append(_day)
+
+
+# Each municipality's local holidays, by day, with the bulletin they come from;
+# the years each municipality has them for, and the communities with any.
+LOCAL_DAYS: dict[int, list[tuple[str, Source]]] = {}
+LOCAL_YEARS: dict[str, set[int]] = {}
+LOCAL_REGIONS: set[str] = set()
+for _path in sorted(_DATA.iterdir(), key=lambda p: p.name):
+    if _path.name.startswith("local-") and _path.name.endswith(".json"):
+        _local = json.loads(_path.read_text(encoding="utf-8"))
+        LOCAL_REGIONS.add(_local["region"])
+        for _code, _entry in _local["municipalities"].items():
+            LOCAL_YEARS.setdefault(_code, set()).add(_local["year"])
+            _known = _local["sources"].get(_entry["source"], {})
+            _cited = Source(_entry["source"], _known.get("title"), _known.get("url"))
+            for _date in _entry["days"]:
+                LOCAL_DAYS.setdefault(to_day_number(_date), []).append((_code, _cited))
 
 
 def available_years() -> list[int]:
@@ -82,6 +99,42 @@ def why_non_working(day: int, rules: DayRules) -> Reason | None:
             tuple(matched),
         )
 
+    # A municipality's local holidays (in Andalucía, the Orden of the
+    # Consejería de Justicia makes them non-working for deadlines too).
+    codes = {p.code for p in rules.places}
+    local = [(code, source) for code, source in LOCAL_DAYS.get(day, []) if code in codes]
+    if local:
+        where = ", ".join(territory_name(code) for code, _ in local)
+        return Reason(
+            "holiday",
+            f"{text(lang, 'holiday', where)}: {text(lang, 'local_holiday')}",
+            local[0][1],
+            tuple(code for code, _ in local),
+        )
+
     if day in rules.extra:
         return Reason("extra", text(lang, "extra"))
     return None
+
+
+def local_warnings(
+    places: tuple[Place, ...], first: int, last: int, language: Language
+) -> list[Warning]:
+    """A warning for each municipality asked about whose local holidays are not in
+    the data for some year from ``first`` to ``last``: those days may be missing."""
+    warnings: list[Warning] = []
+    for place in places:
+        if not place.code.startswith("INE-"):
+            continue
+        known = LOCAL_YEARS.get(place.code, set())
+        missing = [y for y in range(first, last + 1) if y not in known]
+        if not missing:
+            continue
+        # Where the community has local data, say which years are missing.
+        region = place.chain[1] if len(place.chain) > 1 else ""
+        years = missing if region in LOCAL_REGIONS else []
+        name = territory_name(place.code)
+        warnings.append(
+            Warning("no-local-holidays", text(language, "no_local_holidays", name, years))
+        )
+    return warnings

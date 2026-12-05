@@ -10,10 +10,12 @@ from plazos_es.deadline import (
     non_working_days,
 )
 from plazos_es.errors import NoDataForYearError, PlazosError
+from plazos_es.territories import municipalities
 from plazos_es.types import (
     DayInfo,
     DeadlineResult,
     FilingGrace,
+    Municipality,
     Reason,
     RegistryDate,
     Source,
@@ -26,6 +28,7 @@ __all__ = [
     "DeadlineResult",
     "FilingGrace",
     "InvalidDateError",
+    "Municipality",
     "NoDataForYearError",
     "PlazosError",
     "Reason",
@@ -38,5 +41,6 @@ __all__ = [
     "deadline",
     "electronic_registry_effective_date",
     "is_business_day",
+    "municipalities",
     "non_working_days",
 ]

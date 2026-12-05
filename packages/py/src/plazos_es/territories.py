@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from importlib import resources
 
 from plazos_es.errors import PlazosError
-from plazos_es.types import Language, Warning
+from plazos_es.types import Language, Municipality, Warning
 
 _DATA = resources.files("plazos_es.data")
 TERRITORIES: dict[str, dict[str, str | None]] = {
@@ -15,6 +15,21 @@ TERRITORIES: dict[str, dict[str, str | None]] = {
         "territories"
     ]
 }
+
+MUNICIPALITIES: tuple[Municipality, ...] = tuple(
+    Municipality(m["code"], m["name"])
+    for path in sorted(_DATA.iterdir(), key=lambda p: p.name)
+    if path.name.startswith("municipalities-")
+    for m in json.loads(path.read_text(encoding="utf-8"))["municipalities"]
+)
+_MUNICIPALITY_NAMES = {m.code: m.name for m in MUNICIPALITIES}
+
+
+def municipalities() -> tuple[Municipality, ...]:
+    """The municipalities whose names are in the data, with their INE code, for
+    choosing one by name: today the 785 of Andalucía."""
+    return MUNICIPALITIES
+
 
 # INE province (first two digits of a municipality code) to its community.
 PROVINCE_TO_REGION = {
@@ -50,8 +65,9 @@ def _chain(code: str) -> list[str]:
 
 
 def territory_name(code: str) -> str:
+    """'Andalucía', 'Málaga'; a municipality not in the data keeps its code."""
     known = TERRITORIES.get(code)
-    return str(known["name"]) if known else code
+    return str(known["name"]) if known else _MUNICIPALITY_NAMES.get(code, code)
 
 
 def resolve_places(codes: object, language: Language) -> tuple[list[Place], list[Warning]]:
@@ -76,24 +92,9 @@ def resolve_places(codes: object, language: Language) -> tuple[list[Place], list
                 "'ES-CN-TF', or a municipality as 'INE-' and its five-digit INE code.",
             )
         places.append(Place(code, (code, *_chain(region))))
-        warnings.append(_local_warning(code, language))
         if region == "ES-CN":
             warnings.append(_island_warning(language))
     return places, warnings
-
-
-def _local_warning(code: str, language: Language) -> Warning:
-    if language == "es":
-        text = (
-            f"Los festivos locales de {code} aún no están en los datos: "
-            "añádelos en extra_non_working_days."
-        )
-    else:
-        text = (
-            f"The local holidays of {code} are not in the data yet: "
-            "add them in extra_non_working_days."
-        )
-    return Warning("no-local-holidays", text)
 
 
 def _island_warning(language: Language) -> Warning:

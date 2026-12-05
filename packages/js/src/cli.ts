@@ -12,7 +12,7 @@ import { deadline } from "./deadline.js";
 import { PlazosError } from "./errors.js";
 import type { DeadlineResult, Language, Regime, Unit } from "./types.js";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 
 const USAGE = `Usage: plazos-es <date> <amount> <unit> --regime <regime> --territory <code> [options]
 

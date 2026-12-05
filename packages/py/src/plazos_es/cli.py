@@ -17,7 +17,7 @@ from plazos_es.deadline import deadline
 from plazos_es.errors import PlazosError
 from plazos_es.types import DeadlineResult, Language
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 
 USAGE = """Usage: plazos-es <date> <amount> <unit> --regime <regime> --territory <code> [options]
 
