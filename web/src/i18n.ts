@@ -2,6 +2,7 @@ import type { Language } from "../../packages/js/src/index.js";
 
 export const UI = {
   es: {
+    page: "plazos · cuándo vence un plazo en España",
     title: "Calcula cuándo vence un plazo",
     lead: "Días hábiles, naturales, meses y años, con los calendarios oficiales del BOE y la explicación de cada día.",
     notified: "Día de la notificación o publicación",
@@ -68,6 +69,7 @@ export const UI = {
     error: "Revisa los datos",
   },
   en: {
+    page: "plazos · when a deadline runs out in Spain",
     title: "Work out when a deadline runs out",
     lead: "Business days, calendar days, months and years in Spain, with the official BOE calendars and an explanation of every day.",
     notified: "Day of the notification or publication",

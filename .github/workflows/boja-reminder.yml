@@ -1,0 +1,58 @@
+name: BOJA reminder
+
+# The BOJA has no API like the BOE's, so Andalucía's local holidays are added
+# by hand (data/README.md, "Festivos locales"). This opens an issue so that it
+# is not forgotten: from October, when next year's resolution is not in the
+# data yet; and every three months, to look for corrections to this year's.
+# It only opens issues, one of each at a time.
+on:
+  schedule:
+    - cron: "23 8 3 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Open the issues that are due
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          year=$(date -u +%Y)
+          month=$((10#$(date -u +%m)))
+
+          # Opens an issue with this title unless one is already open.
+          open_once() {
+            if gh issue list --state open --search "in:title \"$1\"" --json title --jq '.[].title' | grep -qxF "$1"; then
+              echo "Already open: $1"
+            else
+              gh issue create --title "$1" --body "$2"
+            fi
+          }
+
+          next=$((year + 1))
+          if [ "$month" -ge 10 ] && [ ! -f "data/local/ES-AN/$next.json" ]; then
+            open_once "Fiestas locales de Andalucía de $next" "La Dirección General de Trabajo publica en el BOJA, normalmente en octubre, la resolución con las fiestas locales de $next.
+
+          - [ ] Buscar la resolución en https://www.juntadeandalucia.es/boja (\"fiestas locales\" $next).
+          - [ ] Guardar su texto en \`tools/boja/fixtures/\` y añadir el año a \`tools/boja/sources.json\`.
+          - [ ] Generar \`data/local/ES-AN/$next.json\` con \`tools/boja/parse_fiestas.py\` y revisar las notas que imprima.
+          - [ ] Comprobar las capitales y una muestra al azar contra el BOJA, y añadir la fila en \`data/README.md\`.
+          - [ ] Publicar una versión nueva (\`docs/publicar.md\`).
+
+          Los pasos completos están en \`data/README.md\`, sección «Festivos locales»."
+          fi
+
+          if [ $((month % 3)) -eq 2 ]; then
+            open_once "Correcciones del BOJA a las fiestas locales de $year" "Durante el año, el BOJA corrige las fiestas de algunos municipios («Debe decir:») o añade los que las comunicaron tarde. En 2026 hubo cuatro correcciones.
+
+          - [ ] Buscar en https://www.juntadeandalucia.es/boja correcciones a la resolución de fiestas locales de $year (y de $next, si ya está publicada) posteriores a las de \`tools/boja/sources.json\`.
+          - [ ] Si hay alguna: guardar su texto en \`tools/boja/fixtures/\`, añadirla a \`amendments\` en \`sources.json\`, regenerar los datos y publicar una versión nueva.
+          - [ ] Si no hay ninguna, cerrar esta issue."
+          fi

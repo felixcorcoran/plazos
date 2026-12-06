@@ -2,6 +2,11 @@
 
 Las dos implementaciones, `plazos-es` en npm y en PyPI, comparten número de versión y calendarios.
 
+## Sin publicar
+
+- La web pone el título de la pestaña en inglés cuando está en inglés.
+- Una Action abre una issue para añadir las fiestas locales de Andalucía del año siguiente y para buscar correcciones del BOJA.
+
 ## 0.2.0
 
 - Fiestas locales de los 785 municipios de Andalucía en 2026 y 2027, del BOJA: la resolución anual de la Dirección General de Trabajo y sus correcciones. Un municipio (`INE-29067`) las cuenta como inhábiles en los dos regímenes, y la explicación lo dice: «Inhábil en Málaga: fiesta local», con el enlace al BOJA.
