@@ -169,6 +169,7 @@ function territoryOptions(
 function renderForm(s: State): void {
   const t = UI[s.lang];
   document.documentElement.lang = s.lang;
+  document.title = t.page;
   $("title").textContent = t.title;
   $("lead").textContent = t.lead;
   $("lang").textContent = t.language;
